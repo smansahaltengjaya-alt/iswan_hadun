@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Maya PAI — Kelas X Kurikulum Merdeka Semester 1</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --bg-deep: #0a1814;
+  --bg: #0f2620;
+  --bg-soft: #14342b;
+  --bg-card: #1a3a30;
+  --gold: #d4af37;
+  --gold-bright: #f4c842;
+  --gold-soft: #b8932e;
+  --emerald: #2d8659;
+  --emerald-bright: #3fb37f;
+  --cream: #f5f0e1;
+  --cream-dim: #c4bca0;
+  --border: rgba(212, 175, 55, 0.25);
+  --card: rgba(20, 52, 43, 0.5);
+  --danger: #dc3232;
+  --teal: #1e6b5c;
+}
+
+* { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+.font-arabic { font-family: 'Amiri', serif; }
+.font-display { font-family: 'Cormorant Garamond', serif; }
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg-deep); color: var(--cream); overflow-x: hidden; }
+body.splash-active { overflow: hidden; height: 100vh; }
+
+/* === SPLASH SCREEN === */
+#splash-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; transition: opacity 1s ease, visibility 1s ease;
+}
+#splash-screen.hide-splash { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.splash-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://picsum.photos/seed/islamicmosque786/1920/1080.jpg');
+  background-size: cover; background-position: center;
+  filter: brightness(0.35) contrast(1.1) saturate(0.7) sepia(0.2);
+  transform: scale(1.1); animation: splashZoom 20s ease-in-out infinite alternate;
+}
+@keyframes splashZoom {
+  0% { transform: scale(1.1) translateX(0); }
+  100% { transform: scale(1.2) translateX(-20px); }
+}
+
+.splash-overlay {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse at center, rgba(15, 38, 32, 0.5) 0%, rgba(10, 24, 20, 0.85) 60%, rgba(10, 24, 20, 0.98) 100%),
+    linear-gradient(180deg, rgba(10,24,20,0.7) 0%, rgba(10,24,20,0.5) 50%, rgba(10,24,20,0.95) 100%);
+}
+
+.splash-pattern {
+  position: absolute; inset: 0; opacity: 0.1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><g fill='none' stroke='%23d4af37' stroke-width='1'><polygon points='50,5 60,25 80,15 70,35 90,45 70,55 80,75 60,65 50,85 40,65 20,75 30,55 10,45 30,35 20,15 40,25'/><circle cx='50' cy='45' r='8'/><circle cx='50' cy='5' r='2'/><circle cx='90' cy='45' r='2'/><circle cx='50' cy='85' r='2'/><circle cx='10' cy='45' r='2'/></g></svg>");
+  background-size: 100px 100px; animation: patternDrift 60s linear infinite;
+}
+@keyframes patternDrift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(100px, 100px); }
+}
+
+.splash-glow { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.splash-glow-1 { width: 500px; height: 500px; background: rgba(212, 175, 55, 0.3); top: -100px; left: -100px; animation: splashPulse 5s ease-in-out infinite; }
+.splash-glow-2 { width: 600px; height: 600px; background: rgba(45, 134, 89, 0.25); bottom: -150px; right: -150px; animation: splashPulse 6s ease-in-out infinite 1s; }
+@keyframes splashPulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+.splash-ornament {
+  position: absolute; border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
+}
+.splash-ornament.r1 { width: 500px; height: 500px; animation: rotate 40s linear infinite; }
+.splash-ornament.r2 { width: 700px; height: 700px; animation: rotate 60s linear infinite reverse; opacity: 0.6; }
+.splash-ornament.r3 { width: 900px; height: 900px; animation: rotate 80s linear infinite; opacity: 0.3; }
+@keyframes rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.splash-emblem { position: relative; width: 120px; height: 120px; margin: 0 auto 32px; }
+.emblem-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--gold); }
+.emblem-ring.outer { animation: ringRotate 8s linear infinite; border-style: dashed; opacity: 0.5; }
+.emblem-ring.middle { inset: 12px; animation: ringRotate 12s linear infinite reverse; border-color: var(--gold-bright); opacity: 0.7; }
+.emblem-ring.inner { inset: 24px; border-width: 1px; opacity: 0.9; animation: ringPulse 3s ease-in-out infinite; }
+@keyframes ringRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.08); opacity: 0.5; }
+}
+.emblem-center {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: 'Amiri', serif; font-size: 3rem; color: var(--gold-bright);
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.8); animation: emblemGlow 3s ease-in-out infinite;
+}
+@keyframes emblemGlow {
+  0%, 100% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.6); transform: scale(1); }
+  50% { text-shadow: 0 0 50px rgba(212, 175, 55, 1); transform: scale(1.05); }
+}
+
+.splash-bismillah { font-family: 'Amiri', serif; color: var(--gold); font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: 0.05em; opacity: 0; animation: fadeUp 1s ease 0.5s forwards; }
+.splash-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; color: var(--cream); opacity: 0; animation: fadeUp 1s ease 0.8s forwards; }
+.splash-subtitle { color: var(--gold); letter-spacing: 0.3em; text-transform: uppercase; font-size: clamp(0.6rem, 1.5vw, 0.85rem); opacity: 0; animation: fadeUp 1s ease 1.1s forwards; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.splash-loading { margin-top: 48px; width: 280px; opacity: 0; animation: fadeUp 1s ease 1.4s forwards; }
+.loading-track { width: 100%; height: 3px; background: rgba(212, 175, 55, 0.15); border-radius: 999px; overflow: hidden; position: relative; }
+.loading-fill {
+  height: 100%; background: linear-gradient(90deg, var(--gold-soft), var(--gold-bright), var(--gold));
+  border-radius: 999px; width: 0%; transition: width 0.3s ease;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.6); position: relative;
+}
+.loading-fill::after {
+  content: ''; position: absolute; right: 0; top: 50%; transform: translate(50%, -50%);
+  width: 12px; height: 12px; background: var(--gold-bright); border-radius: 50%;
+  box-shadow: 0 0 20px var(--gold-bright);
+}
+.loading-text { text-align: center; margin-top: 14px; color: var(--cream-dim); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; }
+.loading-percent { color: var(--gold-bright); font-weight: 700; }
+
+.splash-start-wrap { margin-top: 40px; opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
+.splash-start-wrap.visible { opacity: 1; transform: translateY(0); }
+.splash-start-btn {
+  position: relative; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%);
+  color: var(--bg-deep); font-weight: 700; font-size: 1.05rem; padding: 16px 48px; border-radius: 999px;
+  border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; letter-spacing: 0.05em;
+  transition: all 0.3s; overflow: hidden;
+  box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4), 0 0 0 0 rgba(212, 175, 55, 0.5);
+  animation: btnPulse 2s ease-in-out infinite;
+}
+@keyframes btnPulse {
+  0%, 100% { box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4), 0 0 0 0 rgba(212, 175, 55, 0.5); }
+  50% { box-shadow: 0 15px 50px rgba(212, 175, 55, 0.6), 0 0 0 20px rgba(212, 175, 55, 0); }
+}
+.splash-start-btn::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: left 0.6s;
+}
+.splash-start-btn:hover::before { left: 100%; }
+.splash-start-btn:hover { transform: translateY(-3px) scale(1.03); background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%); }
+.splash-start-btn:active { transform: translateY(0) scale(0.98); }
+.splash-start-btn .btn-icon {
+  width: 32px; height: 32px; background: var(--bg-deep); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: var(--gold-bright); font-size: 0.85rem;
+}
+.splash-start-btn.sound-playing .btn-icon { animation: soundWave 0.6s ease; }
+@keyframes soundWave {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+  100% { transform: scale(1); }
+}
+.splash-hint { text-align: center; margin-top: 20px; color: var(--cream-dim); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; }
+.splash-hint i { color: var(--gold); margin-right: 6px; }
+
+.sound-wave-indicator {
+  position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 8px;
+  color: var(--cream-dim); font-size: 0.75rem; opacity: 0; transition: opacity 0.3s;
+}
+.sound-wave-indicator.visible { opacity: 0.8; }
+.sound-wave-bars { display: flex; gap: 2px; align-items: center; height: 16px; }
+.sound-wave-bars span { width: 2px; background: var(--gold); border-radius: 1px; animation: soundBar 0.8s ease-in-out infinite; }
+.sound-wave-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
+.sound-wave-bars span:nth-child(2) { height: 12px; animation-delay: 0.1s; }
+.sound-wave-bars span:nth-child(3) { height: 16px; animation-delay: 0.2s; }
+.sound-wave-bars span:nth-child(4) { height: 10px; animation-delay: 0.3s; }
+.sound-wave-bars span:nth-child(5) { height: 6px; animation-delay: 0.4s; }
+@keyframes soundBar {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1); }
+}
+
+.splash-silhouette {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 150px; opacity: 0.25; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 150' preserveAspectRatio='none'><path d='M0,150 L0,100 L80,100 L80,70 Q80,40 100,40 Q120,40 120,70 L120,100 L180,100 L180,50 Q180,15 220,15 Q260,15 260,50 L260,100 L320,100 L320,30 L360,5 L400,30 L400,100 L460,100 L460,70 Q460,40 480,40 Q500,40 500,70 L500,100 L560,100 L560,55 Q560,20 600,20 Q640,20 640,55 L640,100 L700,100 L700,70 Q700,40 720,40 Q740,40 740,70 L740,100 L800,100 L800,50 Q800,15 840,15 Q880,15 880,50 L880,100 L940,100 L940,70 Q940,40 960,40 Q980,40 980,70 L980,100 L1040,100 L1040,30 L1080,5 L1120,30 L1120,100 L1200,100 L1200,150 Z' fill='%23d4af37'/></svg>");
+  background-size: cover; background-position: bottom;
+}
+
+/* === MAIN LAB BACKGROUND === */
+.bg-pattern {
+  position: fixed; inset: 0; z-index: -3;
+  background: 
+    radial-gradient(ellipse at 20% 0%, rgba(45, 134, 89, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(15, 38, 32, 0.5) 0%, var(--bg-deep) 70%);
+}
+.bg-islamic-pattern {
+  position: fixed; inset: 0; z-index: -2; opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23d4af37' stroke-width='1'><polygon points='40,8 48,24 64,16 56,32 72,40 56,48 64,64 48,56 40,72 32,56 16,64 24,48 8,40 24,32 16,16 32,24'/><circle cx='40' cy='40' r='6'/></g></svg>");
+  background-size: 80px 80px;
+}
+.glow-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: -1; animation: pulse 10s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.3); opacity: 0.5; }
+}
+.ornament-rotating { position: absolute; border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 50%; animation: rotate 80s linear infinite; pointer-events: none; }
+
+.glass {
+  background: var(--card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 20px; transition: all 0.3s;
+}
+.glass:hover { border-color: rgba(212, 175, 55, 0.4); }
+
+.gold-text {
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 50%, var(--gold-soft) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.bismillah { font-family: 'Amiri', serif; font-size: 1.75rem; color: var(--gold); letter-spacing: 0.05em; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6.5rem); line-height: 0.95; letter-spacing: -0.02em; }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%);
+  color: var(--bg-deep); font-weight: 700; padding: 12px 28px; border-radius: 999px;
+  transition: all 0.3s; position: relative; overflow: hidden; cursor: pointer; border: none;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-gold::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-gold:hover::before { opacity: 1; }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4); }
+.btn-gold > * { position: relative; z-index: 1; }
+
+.btn-ghost {
+  border: 1px solid var(--border); color: var(--cream); padding: 12px 24px; border-radius: 999px;
+  transition: all 0.3s; background: transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-ghost:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.1); color: var(--gold-bright); }
+
+.nav-link {
+  position: relative; padding: 8px 14px; color: var(--cream-dim); transition: color 0.3s;
+  cursor: pointer; font-weight: 500; font-size: 0.9rem;
+}
+.nav-link::after {
+  content: ''; position: absolute; bottom: 2px; left: 50%; width: 0; height: 2px; background: var(--gold);
+  transition: all 0.3s; transform: translateX(-50%);
+}
+.nav-link:hover, .nav-link.active { color: var(--gold-bright); }
+.nav-link:hover::after, .nav-link.active::after { width: 60%; }
+
+.pillar-card {
+  position: relative; background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(20, 52, 43, 0.4) 100%);
+  border: 1px solid var(--border); border-radius: 16px; padding: 24px 16px; cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; text-align: center;
+}
+.pillar-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.6; }
+.pillar-card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.3); }
+.pillar-card.active { background: linear-gradient(180deg, rgba(212, 175, 55, 0.25) 0%, rgba(20, 52, 43, 0.5) 100%); border-color: var(--gold-bright); transform: translateY(-8px); box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.4); }
+.pillar-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: rgba(212, 175, 55, 0.4); line-height: 1; }
+.pillar-card.active .pillar-num { color: var(--gold-bright); }
+
+.arabic-display { font-family: 'Amiri', serif; color: var(--gold-bright); text-shadow: 0 0 30px rgba(212, 175, 55, 0.4); line-height: 1.6; direction: rtl; }
+
+.body-part { cursor: pointer; transition: all 0.4s; }
+.body-part:hover { filter: brightness(1.5); stroke-width: 3; }
+.body-part.washed { fill: rgba(63, 179, 127, 0.6) !important; stroke: var(--emerald-bright) !important; stroke-width: 3 !important; filter: drop-shadow(0 0 12px rgba(63, 179, 127, 0.8)); }
+.body-part.wrong-flash { animation: wrongFlash 0.5s; }
+@keyframes wrongFlash {
+  0%, 100% { fill: rgba(212, 175, 55, 0.2); }
+  50% { fill: rgba(220, 50, 50, 0.6); stroke: var(--danger); }
+}
+
+.step-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(20, 52, 43, 0.4); border: 1px solid transparent; transition: all 0.3s; }
+.step-item.current { background: rgba(212, 175, 55, 0.15); border-color: var(--gold); transform: scale(1.02); }
+.step-item.done { background: rgba(63, 179, 127, 0.1); border-color: rgba(63, 179, 127, 0.4); opacity: 0.7; }
+.step-item.done .step-num { background: var(--emerald-bright); color: var(--bg-deep); }
+.step-item.current .step-num { background: var(--gold-bright); color: var(--bg-deep); }
+.step-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(212, 175, 55, 0.15); color: var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; transition: all 0.3s; }
+
+.time-card { position: relative; padding: 20px; border-radius: 16px; border: 1px solid var(--border); background: var(--card); transition: all 0.4s; cursor: pointer; text-align: center; overflow: hidden; }
+.time-card.active { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.12); transform: translateY(-4px); box-shadow: 0 15px 35px rgba(212, 175, 55, 0.25); }
+.time-card:hover { border-color: rgba(212, 175, 55, 0.5); }
+
+.asma-card { position: relative; background: linear-gradient(135deg, rgba(20, 52, 43, 0.6) 0%, rgba(15, 38, 32, 0.8) 100%); border: 1px solid var(--border); border-radius: 16px; padding: 20px; cursor: pointer; transition: all 0.4s; overflow: hidden; text-align: center; }
+.asma-card:hover { border-color: var(--gold); transform: translateY(-4px) scale(1.02); box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2); }
+
+.quiz-option { background: rgba(20, 52, 43, 0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 12px; }
+.quiz-option:hover:not(.disabled) { border-color: var(--gold); background: rgba(212, 175, 55, 0.1); transform: translateX(4px); }
+.quiz-option.correct { background: rgba(63, 179, 127, 0.2); border-color: var(--emerald-bright); color: var(--emerald-bright); }
+.quiz-option.wrong { background: rgba(220, 50, 50, 0.15); border-color: var(--danger); color: #ff6b6b; }
+.quiz-option.disabled { cursor: not-allowed; }
+.option-letter { width: 32px; height: 32px; border-radius: 8px; background: rgba(212, 175, 55, 0.15); color: var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; transition: all 0.3s; }
+.quiz-option.correct .option-letter { background: var(--emerald-bright); color: var(--bg-deep); }
+.quiz-option.wrong .option-letter { background: var(--danger); color: white; }
+
+.progress-track { background: rgba(212, 175, 55, 0.15); border-radius: 999px; overflow: hidden; height: 6px; }
+.progress-fill { background: linear-gradient(90deg, var(--gold-bright), var(--gold)); height: 100%; transition: width 0.5s ease; border-radius: 999px; }
+
+.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: linear-gradient(135deg, rgba(20, 52, 43, 0.95), rgba(15, 38, 32, 0.95)); backdrop-filter: blur(20px); border: 1px solid var(--gold); color: var(--cream); padding: 14px 28px; border-radius: 12px; font-weight: 500; z-index: 1000; opacity: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 10px 40px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 10px; max-width: 90%; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { border-color: var(--emerald-bright); }
+.toast.error { border-color: var(--danger); }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.section-divider { display: flex; align-items: center; gap: 20px; margin: 0 0 40px; }
+.section-divider .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.section-divider .diamond { width: 36px; height: 36px; border: 1px solid var(--gold); transform: rotate(45deg); position: relative; }
+.section-divider .diamond::after { content: ''; position: absolute; inset: 6px; border: 1px solid var(--gold); opacity: 0.5; }
+
+.modal-backdrop { position: fixed; inset: 0; background: rgba(10, 24, 20, 0.85); backdrop-filter: blur(8px); z-index: 100; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; padding: 20px; }
+.modal-backdrop.show { opacity: 1; pointer-events: auto; }
+.modal-content { background: linear-gradient(135deg, var(--bg-soft) 0%, var(--bg) 100%); border: 1px solid var(--gold); border-radius: 24px; padding: 40px; max-width: 580px; width: 100%; max-height: 85vh; overflow-y: auto; transform: scale(0.9); transition: transform 0.3s; position: relative; }
+.modal-backdrop.show .modal-content { transform: scale(1); }
+.modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: rgba(212, 175, 55, 0.1); border: 1px solid var(--border); color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; }
+.modal-close:hover { background: var(--gold); color: var(--bg-deep); transform: rotate(90deg); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--gold-soft); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+.float-particle { position: absolute; background: var(--gold); border-radius: 50%; pointer-events: none; opacity: 0; animation: floatUp linear infinite; }
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(0) scale(0); }
+  10% { opacity: 0.6; transform: translateY(-20px) scale(1); }
+  90% { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-400px) scale(0.5); }
+}
+
+.search-input { background: rgba(20, 52, 43, 0.5); border: 1px solid var(--border); border-radius: 999px; padding: 12px 20px 12px 48px; color: var(--cream); width: 100%; transition: all 0.3s; }
+.search-input:focus { outline: none; border-color: var(--gold); background: rgba(20, 52, 43, 0.8); }
+.search-input::placeholder { color: var(--cream-dim); }
+
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.surah-tab { padding: 12px 20px; border-radius: 12px; border: 1px solid var(--border); background: rgba(20, 52, 43, 0.4); cursor: pointer; transition: all 0.3s; font-family: 'Amiri', serif; color: var(--cream-dim); font-size: 1.1rem; }
+.surah-tab:hover { color: var(--gold-bright); border-color: var(--gold); }
+.surah-tab.active { background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05)); color: var(--gold-bright); border-color: var(--gold); }
+.surah-verse { background: rgba(20, 52, 43, 0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px; transition: all 0.3s; }
+.surah-verse:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.08); }
+.verse-number { width: 36px; height: 36px; border: 1.5px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; color: var(--gold); font-weight: 600; position: relative; flex-shrink: 0; }
+
+.book-card, .angel-card { position: relative; padding: 20px; border-radius: 16px; border: 1px solid var(--border); background: linear-gradient(135deg, rgba(20, 52, 43, 0.6), rgba(15, 38, 32, 0.8)); cursor: pointer; transition: all 0.4s; overflow: hidden; }
+.book-card:hover, .angel-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.3); }
+</style>
+</head>
+<body class="splash-active">
+
+<!-- ===================== SPLASH SCREEN ===================== -->
+<div id="splash-screen">
+  <div class="splash-bg"></div>
+  <div class="splash-overlay"></div>
+  <div class="splash-pattern"></div>
+  <div class="splash-glow splash-glow-1"></div>
+  <div class="splash-glow splash-glow-2"></div>
+  <div class="splash-ornament r1"></div>
+  <div class="splash-ornament r2"></div>
+  <div class="splash-ornament r3"></div>
+  <div class="sound-wave-indicator" id="soundIndicator">
+    <div class="sound-wave-bars"><span></span><span></span><span></span><span></span><span></span></div>
+    <span>Memutar Suara</span>
+  </div>
+  <div class="relative z-10 text-center px-6 max-w-3xl">
+    <div class="splash-emblem">
+      <div class="emblem-ring outer"></div>
+      <div class="emblem-ring middle"></div>
+      <div class="emblem-ring inner"></div>
+      <div class="emblem-center">ا</div>
+    </div>
+    <div class="splash-bismillah mb-6">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <h1 class="splash-title mb-3">Lab Maya <span class="gold-text italic font-medium">PAI</span></h1>
+    <p class="splash-subtitle">Pendidikan Agama Islam &nbsp;•&nbsp; Kelas X &nbsp;•&nbsp; Kurikulum Merdeka</p>
+    <div class="splash-loading" id="splashLoading">
+      <div class="loading-track"><div class="loading-fill" id="loadingFill"></div></div>
+      <p class="loading-text" id="loadingText">Memuat sumber belajar... <span class="loading-percent" id="loadingPercent">0%</span></p>
+    </div>
+    <div class="splash-start-wrap" id="splashStartWrap">
+      <button class="splash-start-btn" id="splashStartBtn" onclick="enterLab()">
+        <span class="btn-icon"><i class="fas fa-play"></i></span>
+        <span class="btn-text">Mulai Belajar</span>
+      </button>
+      <p class="splash-hint"><i class="fas fa-volume-up"></i>Aktifkan suara untuk pengalaman terbaik</p>
+    </div>
+  </div>
+  <div class="splash-silhouette"></div>
+</div>
+
+<!-- ===================== MAIN LAB ===================== -->
+<div class="bg-pattern"></div>
+<div class="bg-islamic-pattern"></div>
+
+<div class="glow-orb" style="width: 500px; height: 500px; background: rgba(45, 134, 89, 0.4); top: 5%; left: -150px;"></div>
+<div class="glow-orb" style="width: 600px; height: 600px; background: rgba(212, 175, 55, 0.25); top: 60%; right: -200px; animation-delay: 3s;"></div>
+<div class="glow-orb" style="width: 400px; height: 400px; background: rgba(63, 179, 127, 0.2); top: 120%; left: 30%; animation-delay: 5s;"></div>
+
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-black/30 border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="scrollToSection('hero')">
+      <div class="w-11 h-11 relative flex items-center justify-center">
+        <div class="absolute inset-0 border border-yellow-600/50 rotate-45 rounded-sm"></div>
+        <div class="absolute inset-2 border border-yellow-600/30 rotate-45 rounded-sm"></div>
+        <span class="font-arabic text-yellow-500 text-xl relative z-10">ا</span>
+      </div>
+      <div>
+        <div class="font-display text-lg font-medium leading-none" style="color: var(--cream)">Lab Maya PAI</div>
+        <div class="text-[10px] tracking-widest text-yellow-600/80 uppercase mt-1">Kelas X • Kurikulum Merdeka</div>
+      </div>
+    </div>
+    <div class="hidden lg:flex items-center gap-1">
+      <a class="nav-link active" data-target="hero">Beranda</a>
+      <a class="nav-link" data-target="iman">Rukun Iman</a>
+      <a class="nav-link" data-target="asma">Asmaul Husna</a>
+      <a class="nav-link" data-target="malaikat">Malaikat</a>
+      <a class="nav-link" data-target="kitab">Kitab Allah</a>
+      <a class="nav-link" data-target="wudhu">Bersuci</a>
+      <a class="nav-link" data-target="surah">Surah Pendek</a>
+      <a class="nav-link" data-target="kuis">Kuis</a>
+      <a class="nav-link" data-target="pengembang">Pengembang</a>
+    </div>
+    <button class="btn-gold text-sm" onclick="scrollToSection('kuis')">
+      <i class="fas fa-graduation-cap"></i><span class="hidden sm:inline">Mulai Kuis</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="min-h-screen flex items-center justify-center relative px-6 pt-24 pb-12 overflow-hidden">
+  <div class="ornament-rotating" style="width: 700px; height: 700px; top: 50%; left: 50%;"></div>
+  <div class="ornament-rotating" style="width: 900px; height: 900px; top: 50%; left: 50%; animation-direction: reverse; animation-duration: 100s; opacity: 0.5;"></div>
+  <div class="ornament-rotating" style="width: 500px; height: 500px; top: 50%; left: 50%; animation-duration: 60s; opacity: 0.7;"></div>
+  <div id="particles-container" class="absolute inset-0 pointer-events-none"></div>
+  <div class="max-w-5xl mx-auto text-center relative z-10">
+    <div class="bismillah mb-10 reveal">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="inline-block px-4 py-1 rounded-full border border-yellow-600/30 text-yellow-600 text-xs tracking-widest uppercase mb-6 reveal">Pendidikan Agama Islam & Budi Pekerti</div>
+    <h1 class="hero-title reveal" style="transition-delay: 0.15s">Menyelami <span class="gold-text italic font-medium">Cahaya</span><br>Iman & Ilmu Islam</h1>
+    <p class="text-base md:text-xl max-w-2xl mx-auto mt-8 leading-relaxed reveal" style="color: var(--cream-dim); transition-delay: 0.3s">Laboratorium maya interaktif untuk siswa Kelas X Semester 1. Jelajahi Rukun Iman, Asmaul Husna, Malaikat, Kitab Allah, simulasi wudhu, dan hafalan surah-surah pendek dalam pengalaman belajar yang menyenangkan.</p>
+    <div class="flex flex-wrap gap-4 justify-center mt-12 reveal" style="transition-delay: 0.45s">
+      <button class="btn-gold" onclick="scrollToSection('iman')"><i class="fas fa-play"></i><span>Mulai Belajar</span></button>
+      <button class="btn-ghost" onclick="scrollToSection('kuis')"><i class="fas fa-question-circle"></i><span>Uji Pemahaman</span></button>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mt-20 max-w-3xl mx-auto reveal" style="transition-delay: 0.6s">
+      <div class="glass p-4 md:p-5"><div class="text-3xl md:text-4xl font-display gold-text font-medium">6</div><div class="text-[11px] md:text-xs mt-1 tracking-wider uppercase" style="color: var(--cream-dim)">Rukun Iman</div></div>
+      <div class="glass p-4 md:p-5"><div class="text-3xl md:text-4xl font-display gold-text font-medium">99</div><div class="text-[11px] md:text-xs mt-1 tracking-wider uppercase" style="color: var(--cream-dim)">Asmaul Husna</div></div>
+      <div class="glass p-4 md:p-5"><div class="text-3xl md:text-4xl font-display gold-text font-medium">10</div><div class="text-[11px] md:text-xs mt-1 tracking-wider uppercase" style="color: var(--cream-dim)">Malaikat Wajib</div></div>
+      <div class="glass p-4 md:p-5"><div class="text-3xl md:text-4xl font-display gold-text font-medium">4</div><div class="text-[11px] md:text-xs mt-1 tracking-wider uppercase" style="color: var(--cream-dim)">Kitab Allah</div></div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-yellow-600/60 animate-bounce z-10"><i class="fas fa-chevron-down text-xl"></i></div>
+</section>
+
+<!-- RUKUN IMAN -->
+<section id="iman" class="py-20 md:py-28 px-6 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-divider reveal"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    <div class="text-center mb-14 reveal">
+      <div class="inline-block px-4 py-1 rounded-full border border-yellow-600/30 text-yellow-600 text-xs tracking-widest uppercase mb-4">Modul 01 • Al-Quran & Hadis</div>
+      <h2 class="font-display text-4xl md:text-6xl font-light mb-3">Rukun <span class="gold-text italic font-medium">Iman</span></h2>
+      <p class="max-w-2xl mx-auto" style="color: var(--cream-dim)">Enam tiang utama keimanan dalam Islam. Klik tiang untuk mempelajari maknanya.</p>
+    </div>
+    <div id="iman-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4 reveal"></div>
+    <div id="iman-detail" class="glass mt-6 md:mt-8 p-6 md:p-10 reveal" style="min-height: 240px;">
+      <div class="text-center" style="color: var(--cream-dim)"><i class="fas fa-hand-pointer text-4xl mb-4 text-yellow-600/50"></i><p>Pilih salah satu rukun iman di atas untuk melihat penjelasan lengkap</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ASMAUL HUSNA -->
+<section id="asma" class="py-20 md:py-28 px-6 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-divider reveal"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    <div class="text-center mb-10 reveal">
+      <div class="inline-block px-4 py-1 rounded-full border border-yellow-600/30 text-yellow-600 text-xs tracking-widest uppercase mb-4">Modul 02 • Al-Quran & Hadis</div>
+      <h2 class="font-display text-4xl md:text-6xl font-light mb-3">Asmaul <span class="gold-text italic font-medium">Husna</span></h2>
+      <p class="max-w-2xl mx-auto" style="color: var(--cream-dim)">99 nama-nama indah bagi Allah SWT. Klik kartu untuk melihat detail makna.</p>
+    </div>
+    <div class="max-w-md mx-auto mb-8 reveal relative">
+      <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-yellow-600/60"></i>
+      <input id="asma-search" type="text" class="search-input" placeholder="Cari nama atau arti...">
+    </div>
+    <div id="asma-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 reveal"></div>
+    <div id="asma-empty" class="text-center py-12 hidden" style="color: var(--cream-dim)"><i class="fas fa-search text-4xl mb-3 text-yellow-600/40"></i><p>Tidak ditemukan hasil untuk pencarian Anda</p></div>
+  </div>
+</section>
+
+<!-- MALAIKAT -->
+<section id="malaikat" class="py-20 md:py-28 px-6 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-divider reveal"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    <div class="text-center mb-14 reveal">
+      <div class="inline-block px-4 py-1 rounded-full border border-yellow-600/30 text-yellow-600 text-xs tracking-widest uppercase mb-4">Modul 03 • Al-Quran & Hadis</div>
+      <h2 class="font-display text-4xl md:text-6xl font-light mb-3">Sepuluh <span class="gold-text italic font-medium">Malaikat</span></h2>
+      <p class="max-w-2xl mx-auto" style="color: var(--cream-dim)">Malaikat adalah makhluk Allah yang diciptakan dari cahaya. Pelajari tugas-tugas mereka.</p>
+    </div>
+    <div id="malaikat-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4 reveal"></div>
+  </div>
+</section>
+
+<!-- KITAB ALLAH -->
+<section id="kitab" class="py-20 md:py-28 px-6 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-divider reveal"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    <div class="text-center mb-14 reveal">
+      <div class="inline-block px-4 py-1 rounded-full border border-yellow-600/30 text-yellow-600 text-xs tracking-widest uppercase mb-4">Modul 04 • Al-Quran & Hadis</div>
+      <h2 class="font-display text-4xl md:text-6xl font-light mb-3">Kitab-Kitab <span class="gold-text italic font-medium">Allah</span></h2>
+      <p class="max-w-2xl mx-auto" style="color: var(--cream-dim)">Empat kitab suci yang diturunkan Allah kepada para rasul-Nya.</p>
+    </div>
+    <div id="kitab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 reveal"></div>
+  </div>
+</section>
+
+<!-- BERSUCI / WUDHU -->
+<section id="wudhu" class="py-20 md:py-28 px-6 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-divider reveal"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    <div class="text-center mb-14 reveal">
+      <div class="inline-block px-4 py-1 rounded-full border border-yellow-600/30 text-yellow-600 text-xs tracking-widest uppercase mb-4">Modul 05 • Fikih</div>
+      <h2 class="font-display text-4xl md:text-6xl font-light mb-3">Simulasi <span class="gold-text italic font-medium">Wudhu</span></h2>
+      <p class="max-w-2xl mx-auto" style="color: var(--cream-dim)">Thaharah — bersuci dari hadas kecil. Klik bagian tubuh sesuai urutan yang benar.</p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-6 md:gap-10 reveal">
+      <div class="glass p-6 md:p-8">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-2xl">Anggota Wudhu</h3>
+          <button id="resetWudhu" class="btn-ghost text-sm py-2 px-4"><i class="fas fa-redo"></i><span>Ulangi</span></button>
+        </div>
+        <div class="flex justify-center">
+          <svg viewBox="0 0 240 460" class="w-full max-w-xs" id="wudhu-svg">
+            <defs><radialGradient id="head-grad" cx="50%" cy="40%"><stop offset="0%" stop-color="rgba(212,175,55,0.3)"/><stop offset="100%" stop-color="rgba(212,175,55,0.1)"/></radialGradient></defs>
+            <circle id="kepala" cx="120" cy="55" r="34" fill="url(#head-grad)" stroke="#d4af37" stroke-width="2" class="body-part" data-step="7"/>
+            <ellipse id="telinga" cx="86" cy="55" rx="5" ry="8" fill="rgba(212,175,55,0.2)" stroke="#d4af37" stroke-width="1.5" class="body-part" data-step="8"/>
+            <ellipse cx="154" cy="55" rx="5" ry="8" fill="rgba(212,175,55,0.2)" stroke="#d4af37" stroke-width="1.5" class="body-part" data-step="8"/>
+            <ellipse id="muka" cx="120" cy="60" rx="22" ry="24" fill="rgba(212,175,55,0.12)" stroke="#b8932e" stroke-width="1.5" class="body-part" data-step="5"/>
+            <ellipse id="hidung" cx="120" cy="58" rx="3" ry="4" fill="rgba(212,175,55,0.4)" stroke="#d4af37" stroke-width="1" class="body-part" data-step="4"/>
+            <ellipse id="mulut" cx="120" cy="72" rx="6" ry="2.5" fill="rgba(212,175,55,0.4)" stroke="#d4af37" stroke-width="1" class="body-part" data-step="3"/>
+            <rect x="110" y="88" width="20" height="18" fill="rgba(212,175,55,0.1)" stroke="#b8932e" stroke-width="1"/>
+            <path d="M 75 110 Q 120 100 165 110 L 158 220 Q 120 230 82 220 Z" fill="rgba(212,175,55,0.08)" stroke="#b8932e" stroke-width="1.5"/>
+            <rect id="lengan-kiri" x="55" y="115" width="22" height="80" rx="8" fill="rgba(212,175,55,0.15)" stroke="#d4af37" stroke-width="1.5" class="body-part" data-step="6"/>
+            <rect id="lengan-kanan" x="163" y="115" width="22" height="80" rx="8" fill="rgba(212,175,55,0.15)" stroke="#d4af37" stroke-width="1.5" class="body-part" data-step="6"/>
+            <ellipse id="tangan-kiri" cx="66" cy="208" rx="13" ry="11" fill="rgba(212,175,55,0.2)" stroke="#d4af37" stroke-width="1.5" class="body-part" data-step="2"/>
+            <ellipse id="tangan-kanan" cx="174" cy="208" rx="13" ry="11" fill="rgba(212,175,55,0.2)" stroke="#d4af37" stroke-width="1.5" class="body-part" data-step="2"/>
+            <path d="M 75 230 Q 120 240 165 230 L 175 280 L 65 280 Z" fill="rgba(15,38,32,0.6)" stroke="#b8932e" stroke-width="1"/>
+            <rect id="kaki-kiri" x="95" y="320" width="22" height="95" rx="8" fill="rgba(212,175,55,0.15)" stroke="#d4af37" stroke-width="1.5" class="body-part" data-step="9"/>
+            <rect id="kaki-kanan" x="123" y="320" width="22" height="95" rx="8" fill="rgba(212,175,55,0.15)" stroke="#d4af37" stroke-width="1.5" class="body-part" data-step="9"/>
+            <text x="120" y="445" text-anchor="middle" fill="rgba(212,175,55,0.4)" font-size="10">Klik bagian tubuh sesuai urutan</text>
+          </svg>
+        </div>
+        <div class="mt-6 flex items-center justify-between text-sm">
+          <div><span style="color: var(--cream-dim)">Progres: </span><span id="wudhu-progress" class="gold-text font-bold">0 / 9</span></div>
+          <div id="wudhu-status" class="text-sm" style="color: var(--cream-dim)">Belum dimulai</div>
+        </div>
+      </div>
+      <div class="glass p-6 md:p-8">
+        <h3 class="font-display text-2xl mb-1">Urutan Wudhu</h3>
+        <p class="text-sm mb-5" style="color: var(--cream-dim)">Ikuti urutan yang benar dengan mengklik bagian tubuh pada gambar</p>
+        <div id="wudhu-steps" class="space-y-2 max-h-[500px] overflow-y-auto pr-2"></div>
+        <div class="mt-6 p-4 rounded-xl border" style="background: rgba(212,175,55,0.05); border-color: var(--border)">
+          <div class="flex items-start gap-3">
+            <i class="fas fa-lightbulb text-yellow-500 mt-1"></i>
+            <div>
+              <div class="font-semibold text-sm mb-1">Niat Wudhu</div>
+              <p class="font-arabic text-lg leading-relaxed" style="color: var(--gold-bright)" dir="rtl">نَوَيْتُ الْوُضُوْءَ لِرَفْعِ الْحَدَثِ الْأَصْغَرِ فَرْضًا لِلَّهِ تَعَالَى</p>
+              <p class="text-xs mt-2 italic" style="color: var(--cream-dim)">"Nawaitul wudhuu-a li-raf'il hadatsil ashghari fardhal lillaahi ta'aalaa"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SURAH PENDEK -->
+<section id="surah" class="py-20 md:py-28 px-6 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-divider reveal"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    <div class="text-center mb-10 reveal">
+      <div class="inline-block px-4 py-1 rounded-full border border-yellow-600/30 text-yellow-600 text-xs tracking-widest uppercase mb-4">Modul 06 • Quran-Hadis</div>
+      <h2 class="font-display text-4xl md:text-6xl font-light mb-3">Hafalan <span class="gold-text italic font-medium">Surah Pendek</span></h2>
+      <p class="max-w-2xl mx-auto" style="color: var(--cream-dim)">Pelajari dan hafalkan surah-surah pendek dalam Juz 'Amma.</p>
+    </div>
+    <div class="flex flex-wrap gap-2 justify-center mb-8 reveal" id="surah-tabs">
+      <button class="surah-tab active" data-surah="alfatihah">الفاتحة</button>
+      <button class="surah-tab" data-surah="ikhlash">الإخلاص</button>
+      <button class="surah-tab" data-surah="falaq">الفلق</button>
+      <button class="surah-tab" data-surah="nas">الناس</button>
+      <button class="surah-tab" data-surah="lahab">المسد</button>
+      <button class="surah-tab" data-surah="kafirun">الكافرون</button>
+    </div>
+    <div id="surah-content" class="glass p-6 md:p-10 reveal"></div>
+  </div>
+</section>
+
+<!-- KUIS -->
+<section id="kuis" class="py-20 md:py-28 px-6 relative">
+  <div class="max-w-4xl mx-auto">
+    <div class="section-divider reveal"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    <div class="text-center mb-10 reveal">
+      <div class="inline-block px-4 py-1 rounded-full border border-yellow-600/30 text-yellow-600 text-xs tracking-widest uppercase mb-4">Modul 07 • Evaluasi</div>
+      <h2 class="font-display text-4xl md:text-6xl font-light mb-3">Kuis <span class="gold-text italic font-medium">Interaktif</span></h2>
+      <p class="max-w-2xl mx-auto" style="color: var(--cream-dim)">Uji pemahaman Anda dengan 10 pertanyaan tentang materi yang telah dipelajari.</p>
+    </div>
+    <div id="quiz-container" class="glass p-6 md:p-10 reveal">
+      <div id="quiz-start" class="text-center py-8">
+        <div class="w-24 h-24 mx-auto mb-6 relative">
+          <div class="absolute inset-0 border-2 border-yellow-600/40 rotate-45 rounded-lg"></div>
+          <div class="absolute inset-3 border border-yellow-600/30 rotate-45 rounded-lg"></div>
+          <div class="absolute inset-0 flex items-center justify-center"><i class="fas fa-question text-3xl text-yellow-500"></i></div>
+        </div>
+        <h3 class="font-display text-3xl mb-3">Siap Memulai?</h3>
+        <p class="mb-8" style="color: var(--cream-dim)">10 pertanyaan • ±5 menit • Pilih jawaban paling tepat</p>
+        <button class="btn-gold" onclick="startQuiz()"><i class="fas fa-play"></i><span>Mulai Kuis</span></button>
+      </div>
+      <div id="quiz-question" class="hidden">
+        <div class="flex items-center justify-between mb-2 text-sm">
+          <span style="color: var(--cream-dim)">Pertanyaan <span id="q-current" class="gold-text font-bold">1</span> dari <span id="q-total">10</span></span>
+          <span>Skor: <span id="q-score" class="gold-text font-bold">0</span></span>
+        </div>
+        <div class="progress-track mb-8"><div id="q-progress" class="progress-fill" style="width: 10%"></div></div>
+        <div id="q-text" class="font-display text-xl md:text-2xl mb-6 leading-relaxed"></div>
+        <div id="q-options" class="space-y-3"></div>
+        <div id="q-feedback" class="mt-6 p-4 rounded-xl hidden"></div>
+        <div class="flex justify-between mt-6">
+          <button id="q-prev" class="btn-ghost opacity-50 cursor-not-allowed" disabled><i class="fas fa-arrow-left"></i><span>Sebelumnya</span></button>
+          <button id="q-next" class="btn-gold opacity-50 cursor-not-allowed" disabled><span>Selanjutnya</span><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div id="quiz-result" class="hidden text-center py-8">
+        <div id="result-icon" class="w-32 h-32 mx-auto mb-6 relative">
+          <div class="absolute inset-0 border-2 rotate-45 rounded-lg" id="result-border"></div>
+          <div class="absolute inset-3 border rotate-45 rounded-lg" id="result-border-2"></div>
+          <div class="absolute inset-0 flex items-center justify-center"><i class="fas fa-trophy text-4xl" id="result-trophy"></i></div>
+        </div>
+        <h3 class="font-display text-3xl mb-2">Kuis Selesai!</h3>
+        <p class="mb-6" style="color: var(--cream-dim)">Berikut adalah hasil Anda:</p>
+        <div class="grid grid-cols-3 gap-3 md:gap-4 max-w-md mx-auto mb-8">
+          <div class="glass p-4"><div class="text-3xl font-display gold-text font-medium" id="result-score">0</div><div class="text-[10px] tracking-wider uppercase mt-1" style="color: var(--cream-dim)">Skor</div></div>
+          <div class="glass p-4"><div class="text-3xl font-display font-medium" style="color: var(--emerald-bright)" id="result-correct">0</div><div class="text-[10px] tracking-wider uppercase mt-1" style="color: var(--cream-dim)">Benar</div></div>
+          <div class="glass p-4"><div class="text-3xl font-display font-medium" style="color: var(--danger)" id="result-wrong">0</div><div class="text-[10px] tracking-wider uppercase mt-1" style="color: var(--cream-dim)">Salah</div></div>
+        </div>
+        <div id="result-message" class="font-display text-xl mb-8 italic"></div>
+        <div class="flex gap-3 justify-center flex-wrap">
+          <button class="btn-gold" onclick="restartQuiz()"><i class="fas fa-redo"></i><span>Ulangi Kuis</span></button>
+          <button class="btn-ghost" onclick="scrollToSection('hero')"><i class="fas fa-home"></i><span>Kembali ke Beranda</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENGEMBANG / PROFIL -->
+<section id="pengembang" class="py-20 md:py-28 px-6 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-divider reveal"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    <div class="text-center mb-14 reveal">
+      <div class="inline-block px-4 py-1 rounded-full border border-yellow-600/30 text-yellow-600 text-xs tracking-widest uppercase mb-4">Profil Pengembang</div>
+      <h2 class="font-display text-4xl md:text-6xl font-light mb-3">Tentang <span class="gold-text italic font-medium">Pengembang</span></h2>
+      <p class="max-w-2xl mx-auto" style="color: var(--cream-dim)">Dibuat dengan dedikasi untuk pendidikan agama Islam yang lebih interaktif dan bermakna.</p>
+    </div>
+    
+    <div class="glass p-0 md:p-0 overflow-hidden reveal max-w-5xl mx-auto" style="border-radius: 24px;">
+      <div class="relative h-48 md:h-64 overflow-hidden" style="background: linear-gradient(135deg, #1a3a30 0%, #14342b 50%, #2d8659 100%);">
+        <div class="absolute inset-0 opacity-20" style="background-image: url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><g fill='none' stroke='%23d4af37' stroke-width='0.8'><polygon points='30,5 36,18 48,12 42,24 54,30 42,36 48,48 36,42 30,55 24,42 12,48 18,36 6,30 18,24 12,12 24,18'/></g></svg>&quot;); background-size: 60px 60px;"></div>
+        <div class="absolute -top-20 -left-20 w-72 h-72 rounded-full" style="background: radial-gradient(circle, rgba(212,175,55,0.3) 0%, transparent 70%); filter: blur(40px);"></div>
+        <div class="absolute -bottom-20 -right-20 w-80 h-80 rounded-full" style="background: radial-gradient(circle, rgba(63,179,127,0.3) 0%, transparent 70%); filter: blur(40px);"></div>
+        <div class="absolute top-6 left-6 text-yellow-500/30 text-3xl"><i class="fas fa-star-and-crescent"></i></div>
+        <div class="absolute top-6 right-6 text-yellow-500/30 text-3xl"><i class="fas fa-star-and-crescent"></i></div>
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-center w-full"><p class="font-arabic text-2xl md:text-3xl" style="color: rgba(212,175,55,0.4);" dir="rtl">وَقُل رَّبِّ زِدْنِي عِلْمًا</p></div>
+      </div>
+      
+      <div class="px-6 md:px-12 pb-8 md:pb-12 -mt-20 md:-mt-24 relative">
+        <div class="flex flex-col md:flex-row items-center md:items-end gap-6 mb-8">
+          <div class="relative group">
+            <div class="absolute inset-0 -m-3 rounded-full border-2 border-dashed" style="border-color: rgba(212,175,55,0.4); animation: rotate 20s linear infinite;"></div>
+            <div class="absolute inset-0 -m-1.5 rounded-full border" style="border-color: rgba(212,175,55,0.6);"></div>
+            <div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden relative bg-black" style="border: 4px solid var(--gold); box-shadow: 0 20px 60px rgba(212,175,55,0.4);">
+              <img src="https://z-cdn-media.chatglm.cn/files/252ceaa0-4590-41b8-bebb-0cac00919125.png?auth_key=1884355290-6d9748f67e424c55b30b5c664469dcf5-0-a451f9deb1b7d7fec76cf6470df907d1" alt="ISWAN HADUN, SH" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap" style="background: linear-gradient(135deg, var(--gold), var(--gold-soft)); color: var(--bg-deep); box-shadow: 0 8px 20px rgba(212,175,55,0.5);"><i class="fas fa-graduation-cap mr-1"></i>SH</div>
+          </div>
+          <div class="text-center md:text-left md:pb-4 flex-1">
+            <div class="inline-block px-3 py-1 rounded-full text-[10px] tracking-widest uppercase mb-3" style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); color: var(--gold);"><i class="fas fa-laptop-code mr-1"></i>Pengembang & Pendidik</div>
+            <h3 class="font-display text-3xl md:text-5xl font-medium leading-tight mb-2">ISWAN HADUN, <span class="gold-text">SH</span></h3>
+            <p class="text-sm md:text-base" style="color: var(--cream-dim);"><i class="fas fa-briefcase mr-2 text-yellow-600"></i>Guru Pendidikan Agama Islam & Budi Pekerti</p>
+            <p class="text-xs mt-1" style="color: var(--cream-dim);"><i class="fas fa-location-dot mr-2 text-yellow-600/70"></i>Indonesia</p>
+          </div>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-4 md:gap-6 mb-8">
+          <div class="md:col-span-2 p-5 rounded-2xl" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(212,175,55,0.15);"><i class="fas fa-user text-yellow-500 text-sm"></i></div>
+              <h4 class="font-display text-lg">Biografi Singkat</h4>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: var(--cream-dim);">ISWAN HADUN, SH adalah seorang pendidik dan pengembang media pembelajaran yang berdedikasi dalam memajukan pendidikan agama Islam di era digital. Dengan latar belakang keilmuan di bidang syariah (SH) dan keahlian teknologi, beliau menciptakan <span class="gold-text font-medium">Lab Maya PAI</span> sebagai inovasi pembelajaran interaktif yang menggabungkan nilai-nilai keislaman dengan teknologi modern.</p>
+          </div>
+          <div class="p-5 rounded-2xl" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(212,175,55,0.15);"><i class="fas fa-chart-line text-yellow-500 text-sm"></i></div>
+              <h4 class="font-display text-lg">Statistik</h4>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between"><span class="text-xs" style="color: var(--cream-dim);">Modul Dibuat</span><span class="font-display text-lg gold-text font-medium">7+</span></div>
+              <div class="h-px" style="background: var(--border);"></div>
+              <div class="flex items-center justify-between"><span class="text-xs" style="color: var(--cream-dim);">Materi Interaktif</span><span class="font-display text-lg gold-text font-medium">50+</span></div>
+              <div class="h-px" style="background: var(--border);"></div>
+              <div class="flex items-center justify-between"><span class="text-xs" style="color: var(--cream-dim);">Pengalaman</span><span class="font-display text-lg gold-text font-medium">10+ Th</span></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-8">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(212,175,55,0.15);"><i class="fas fa-gears text-yellow-500 text-sm"></i></div>
+            <h4 class="font-display text-lg">Bidang Keahlian</h4>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="p-4 rounded-xl text-center transition-all hover:scale-105 cursor-default" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);"><i class="fas fa-book-quran text-2xl text-yellow-500 mb-2"></i><div class="text-xs font-semibold">Pendidikan Agama Islam</div></div>
+            <div class="p-4 rounded-xl text-center transition-all hover:scale-105 cursor-default" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);"><i class="fas fa-code text-2xl text-yellow-500 mb-2"></i><div class="text-xs font-semibold">Web Development</div></div>
+            <div class="p-4 rounded-xl text-center transition-all hover:scale-105 cursor-default" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);"><i class="fas fa-chalkboard-user text-2xl text-yellow-500 mb-2"></i><div class="text-xs font-semibold">Pedagogi & Metode</div></div>
+            <div class="p-4 rounded-xl text-center transition-all hover:scale-105 cursor-default" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);"><i class="fas fa-pen-ruler text-2xl text-yellow-500 mb-2"></i><div class="text-xs font-semibold">Desain Instruksional</div></div>
+          </div>
+        </div>
+        
+        <div class="p-6 md:p-8 rounded-2xl mb-8 relative overflow-hidden" style="background: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, rgba(63,179,127,0.05) 100%); border: 1px solid var(--gold);">
+          <i class="fas fa-quote-left absolute top-4 left-4 text-4xl opacity-10 text-yellow-500"></i>
+          <i class="fas fa-quote-right absolute bottom-4 right-4 text-4xl opacity-10 text-yellow-500"></i>
+          <div class="text-center relative z-10">
+            <p class="font-display text-xl md:text-2xl italic leading-relaxed mb-3" style="color: var(--cream);">"Mendidik bukan sekadar mengisi pikiran, tapi menyalakan cahaya iman di setiap hati murid. Teknologi adalah jembatan, ilmu adalah bekal, dan keikhlasan adalah pemandu."</p>
+            <p class="text-sm gold-text font-medium">— ISWAN HADUN, SH</p>
+          </div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(212,175,55,0.15);"><i class="fas fa-address-card text-yellow-500 text-sm"></i></div>
+              <h4 class="font-display text-lg">Hubungi Pengembang</h4>
+            </div>
+            <div class="space-y-2">
+              <a href="#" class="flex items-center gap-3 p-3 rounded-xl transition-all hover:translate-x-1" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);">
+                <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background: rgba(212,175,55,0.15);"><i class="fas fa-envelope text-yellow-500 text-sm"></i></div>
+                <div><div class="text-[10px] uppercase tracking-wider" style="color: var(--cream-dim);">Email</div><div class="text-xs font-medium">iswan.hadun@example.com</div></div>
+              </a>
+              <a href="#" class="flex items-center gap-3 p-3 rounded-xl transition-all hover:translate-x-1" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);">
+                <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background: rgba(212,175,55,0.15);"><i class="fas fa-phone text-yellow-500 text-sm"></i></div>
+                <div><div class="text-[10px] uppercase tracking-wider" style="color: var(--cream-dim);">Telepon</div><div class="text-xs font-medium">+62 8xx-xxxx-xxxx</div></div>
+              </a>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(212,175,55,0.15);"><i class="fas fa-share-nodes text-yellow-500 text-sm"></i></div>
+              <h4 class="font-display text-lg">Media Sosial</h4>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <a href="#" class="aspect-square rounded-xl flex flex-col items-center justify-center gap-1 transition-all hover:scale-105 hover:border-yellow-500" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);"><i class="fab fa-whatsapp text-xl" style="color: #25D366;"></i><span class="text-[9px]">WhatsApp</span></a>
+              <a href="#" class="aspect-square rounded-xl flex flex-col items-center justify-center gap-1 transition-all hover:scale-105 hover:border-yellow-500" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);"><i class="fab fa-instagram text-xl" style="color: #E4405F;"></i><span class="text-[9px]">Instagram</span></a>
+              <a href="#" class="aspect-square rounded-xl flex flex-col items-center justify-center gap-1 transition-all hover:scale-105 hover:border-yellow-500" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);"><i class="fab fa-youtube text-xl" style="color: #FF0000;"></i><span class="text-[9px]">YouTube</span></a>
+              <a href="#" class="aspect-square rounded-xl flex flex-col items-center justify-center gap-1 transition-all hover:scale-105 hover:border-yellow-500" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border);"><i class="fab fa-linkedin text-xl" style="color: #0A66C2;"></i><span class="text-[9px]">LinkedIn</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6 border-t border-white/5 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-8 mb-8">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 relative flex items-center justify-center">
+            <div class="absolute inset-0 border border-yellow-600/50 rotate-45 rounded-sm"></div>
+            <span class="font-arabic text-yellow-500 text-lg relative z-10">ا</span>
+          </div>
+          <div>
+            <div class="font-display text-lg font-medium">Lab Maya PAI</div>
+            <div class="text-xs text-yellow-600/80 uppercase tracking-widest">Kelas X • Kurikulum Merdeka</div>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed" style="color: var(--cream-dim)">Laboratorium maya interaktif untuk pembelajaran Pendidikan Agama Islam & Budi Pekerti Kelas X Semester 1 sesuai Kurikulum Merdeka.</p>
+      </div>
+      <div>
+        <h4 class="font-display text-lg mb-4">Modul Pembelajaran</h4>
+        <ul class="space-y-2 text-sm" style="color: var(--cream-dim)">
+          <li><a class="hover:text-yellow-500 transition cursor-pointer" onclick="scrollToSection('iman')">Rukun Iman</a></li>
+          <li><a class="hover:text-yellow-500 transition cursor-pointer" onclick="scrollToSection('asma')">Asmaul Husna</a></li>
+          <li><a class="hover:text-yellow-500 transition cursor-pointer" onclick="scrollToSection('malaikat')">Malaikat Allah</a></li>
+          <li><a class="hover:text-yellow-500 transition cursor-pointer" onclick="scrollToSection('kitab')">Kitab-kitab Allah</a></li>
+          <li><a class="hover:text-yellow-500 transition cursor-pointer" onclick="scrollToSection('wudhu')">Simulasi Wudhu</a></li>
+          <li><a class="hover:text-yellow-500 transition cursor-pointer" onclick="scrollToSection('surah')">Surah Pendek</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display text-lg mb-4">Doa Penutup</h4>
+        <p class="font-arabic text-lg leading-relaxed mb-2" style="color: var(--gold-bright)" dir="rtl">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
+        <p class="text-xs italic" style="color: var(--cream-dim)">"Ya Tuhan kami, berikanlah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka." (QS. Al-Baqarah: 201)</p>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-white/5 text-center text-sm" style="color: var(--cream-dim)">
+      <p>© 2024 Lab Maya PAI • Dikembangkan oleh <span class="gold-text font-medium">ISWAN HADUN, SH</span> • <span>Pengetahuan adalah cahaya</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div id="modal" class="modal-backdrop">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"><i id="toast-icon" class="fas fa-check-circle"></i><span id="toast-message"></span></div>
+
+<script>
+// ============== SPLASH SCREEN & SOUND ==============
+let audioCtx = null;
+let loadingProgress = 0;
+let splashDone = false;
+
+const loadingMessages = ['Memuat sumber belajar...', 'Menyiapkan modul interaktif...', 'Mengkalibrasi lab maya...', 'Hampir selesai...'];
+
+function initAudio() {
+  if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { console.warn('Web Audio API tidak didukung'); } }
+  if (audioCtx && audioCtx.state === 'suspended') { audioCtx.resume(); }
+}
+
+function playStartSound() {
+  initAudio();
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const masterGain = audioCtx.createGain();
+  masterGain.gain.setValueAtTime(0, now);
+  masterGain.gain.linearRampToValueAtTime(0.4, now + 0.02);
+  masterGain.gain.exponentialRampToValueAtTime(0.001, now + 1.8);
+  masterGain.connect(audioCtx.destination);
+  
+  const delay = audioCtx.createDelay();
+  delay.delayTime.value = 0.15;
+  const feedback = audioCtx.createGain();
+  feedback.gain.value = 0.3;
+  delay.connect(feedback); feedback.connect(delay); delay.connect(masterGain);
+  
+  const frequencies = [
+    { freq: 523.25, vol: 0.3, start: 0, dur: 1.5 },
+    { freq: 659.25, vol: 0.25, start: 0.05, dur: 1.4 },
+    { freq: 783.99, vol: 0.2, start: 0.1, dur: 1.3 },
+    { freq: 1046.50, vol: 0.15, start: 0.15, dur: 1.2 }
+  ];
+  
+  frequencies.forEach(f => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine'; osc.frequency.value = f.freq;
+    gain.gain.setValueAtTime(0, now + f.start);
+    gain.gain.linearRampToValueAtTime(f.vol, now + f.start + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + f.start + f.dur);
+    osc.connect(gain); gain.connect(masterGain); gain.connect(delay);
+    osc.start(now + f.start); osc.stop(now + f.start + f.dur);
+    const lfo = audioCtx.createOscillator();
+    const lfoGain = audioCtx.createGain();
+    lfo.frequency.value = 5; lfoGain.gain.value = 2;
+    lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+    lfo.start(now + f.start); lfo.stop(now + f.start + f.dur);
+  });
+  
+  const noiseBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.5, audioCtx.sampleRate);
+  const noiseData = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < noiseData.length; i++) { noiseData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / noiseData.length, 2); }
+  const noise = audioCtx.createBufferSource(); noise.buffer = noiseBuffer;
+  const noiseFilter = audioCtx.createBiquadFilter();
+  noiseFilter.type = 'bandpass'; noiseFilter.frequency.value = 2000; noiseFilter.Q.value = 2;
+  const noiseGain = audioCtx.createGain();
+  noiseGain.gain.setValueAtTime(0, now);
+  noiseGain.gain.linearRampToValueAtTime(0.08, now + 0.05);
+  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+  noise.connect(noiseFilter); noiseFilter.connect(noiseGain); noiseGain.connect(masterGain);
+  noise.start(now);
+}
+
+function simulateLoading() {
+  const fill = document.getElementById('loadingFill');
+  const text = document.getElementById('loadingText');
+  const percent = document.getElementById('loadingPercent');
+  const interval = setInterval(() => {
+    loadingProgress += Math.random() * 12 + 4;
+    if (loadingProgress >= 100) { loadingProgress = 100; clearInterval(interval); setTimeout(showStartButton, 400); }
+    fill.style.width = loadingProgress + '%';
+    const msgIdx = Math.min(Math.floor(loadingProgress / 25), loadingMessages.length - 1);
+    percent.textContent = Math.floor(loadingProgress) + '%';
+    text.innerHTML = loadingMessages[msgIdx] + ' <span class="loading-percent">' + Math.floor(loadingProgress) + '%</span>';
+  }, 180);
+}
+
+function showStartButton() {
+  if (splashDone) return;
+  splashDone = true;
+  document.getElementById('splashLoading').style.display = 'none';
+  document.getElementById('splashStartWrap').classList.add('visible');
+}
+
+function enterLab() {
+  const btn = document.getElementById('splashStartBtn');
+  btn.classList.add('sound-playing');
+  document.getElementById('soundIndicator').classList.add('visible');
+  playStartSound();
+  setTimeout(() => { document.getElementById('soundIndicator').classList.remove('visible'); }, 1800);
+  setTimeout(() => {
+    document.getElementById('splash-screen').classList.add('hide-splash');
+    document.body.classList.remove('splash-active');
+    initLab();
+  }, 600);
+}
+
+window.addEventListener('load', () => { setTimeout(simulateLoading, 800); });
+
+// ============== DATA ==============
+const imanData = [
+  { no: 1, arabic: 'الإِيمَانُ بِاللَّهِ', name: 'Iman kepada Allah', icon: 'fa-circle-notch', short: 'Meyakini eksistensi dan keesaan Allah SWT', detail: 'Iman kepada Allah adalah meyakini dengan sepenuh hati bahwa Allah itu ada, Esa, dan satu-satunya yang berhak disembah. Allah memiliki sifat-sifat yang sempurna dan bersih dari segala kekurangan. Iman kepada Allah mencakup empat hal: mengakui wujud Allah, mengakui rububiyah-Nya, mengakui uluhiyah-Nya, dan mengakui nama-nama serta sifat-sifat-Nya.', dalil: '"Allah, tidak ada Tuhan (yang berhak disembah) melainkan Dia, Yang Hidup kekal lagi terus-menerus mengurus (makhluk-Nya)." (QS. Al-Baqarah: 255)' },
+  { no: 2, arabic: 'الإِيمَانُ بِالْمَلَائِكَةِ', name: 'Iman kepada Malaikat', icon: 'fa-feather', short: 'Meyakini adanya malaikat sebagai makhluk Allah', detail: 'Iman kepada malaikat adalah meyakini bahwa Allah telah menciptakan malaikat dari cahaya (nur). Malaikat adalah makhluk yang selalu taat kepada Allah, tidak pernah maksiat, dan tidak memiliki nafsu. Mereka menjalankan tugas-tugas tertentu sesuai perintah Allah.', dalil: '"Bukanlah kebajikan itu memalingkan wajahmu ke arah timur dan barat, tetapi kebajikan itu ialah (kebajikan) orang yang beriman kepada Allah... dan malaikat..." (QS. Al-Baqarah: 177)' },
+  { no: 3, arabic: 'الإِيمَانُ بِالْكُتُبِ', name: 'Iman kepada Kitab-Kitab', icon: 'fa-book', short: 'Meyakini kitab-kitab yang diturunkan Allah', detail: 'Iman kepada kitab-kitab Allah adalah meyakini bahwa Allah telah menurunkan kitab-kitab kepada para rasul-Nya untuk dijadikan pedoman hidup umat manusia. Kitab-kitab tersebut adalah: Taurat (kepada Musa AS), Zabur (kepada Daud AS), Injil (kepada Isa AS), dan Al-Quran (kepada Muhammad SAW).', dalil: '"Wahai orang-orang yang beriman, berimanlah kamu kepada Allah dan Rasul-Nya (Muhammad) dan kitab (Al-Quran) yang diturunkan kepada Rasul-Nya, serta kitab-kitab yang telah diturunkan sebelumnya." (QS. An-Nisa: 136)' },
+  { no: 4, arabic: 'الإِيمَانُ بِالرُّسُلِ', name: 'Iman kepada Rasul', icon: 'fa-users', short: 'Meyakini para utusan Allah', detail: 'Iman kepada rasul adalah meyakini bahwa Allah telah mengutus para rasul untuk menyampaikan wahyu kepada manusia. Rasul adalah manusia pilihan yang diberi wahyu untuk disampaikan kepada umatnya. Wajib mengetahui 25 rasul yang disebutkan dalam Al-Quran.', dalil: '"Rasul telah beriman kepada Al-Quran yang diturunkan kepadanya (Tuhannya), demikian pula orang-orang yang beriman." (QS. Al-Baqarah: 285)' },
+  { no: 5, arabic: 'الإِيمَانُ بِالْيَوْمِ الآخِرِ', name: 'Iman kepada Hari Akhir', icon: 'fa-clock-rotate-left', short: 'Meyakini adanya kehidupan akhirat', detail: 'Iman kepada hari akhir adalah meyakini bahwa kehidupan dunia ini akan berakhir dan diganti dengan kehidupan akhirat yang kekal. Iman kepada hari akhir mencakup: meyakini adanya kehidupan barzakh, tanda-tanda kiamat, hari kiamat, hari kebangkitan, hari penghisaban, surga dan neraka.', dalil: '"Dan (juga) orang-orang yang beriman kepada hari kemudian (akhirat)." (QS. An-Naml: 3)' },
+  { no: 6, arabic: 'الإِيمَانُ بِالْقَدَرِ', name: 'Iman kepada Qada & Qadar', icon: 'fa-scale-balanced', short: 'Meyakini ketentuan dan takdir Allah', detail: 'Iman kepada qada dan qadar adalah meyakini bahwa segala sesuatu yang terjadi di alam semesta ini, baik yang sudah maupun yang akan terjadi, telah ditentukan oleh Allah. Qada adalah ketetapan Allah sejak azali, sedangkan qadar adalah perwujudan dari ketetapan tersebut.', dalil: '"Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran (qadar)." (QS. Al-Qamar: 49)' }
+];
+
+const asmaulHusna = [
+  { no: 1, arabic: 'الرَّحْمَٰنُ', latin: 'Ar-Rahman', meaning: 'Yang Maha Pengasih' }, { no: 2, arabic: 'الرَّحِيمُ', latin: 'Ar-Rahim', meaning: 'Yang Maha Penyayang' }, { no: 3, arabic: 'الْمَلِكُ', latin: 'Al-Malik', meaning: 'Yang Maha Merajai' }, { no: 4, arabic: 'الْقُدُّوسُ', latin: 'Al-Quddus', meaning: 'Yang Maha Suci' }, { no: 5, arabic: 'السَّلَامُ', latin: 'As-Salam', meaning: 'Yang Maha Memberi Keselamatan' }, { no: 6, arabic: 'الْمُؤْمِنُ', latin: 'Al-Mu\'min', meaning: 'Yang Maha Menjaga Keamanan' }, { no: 7, arabic: 'الْمُهَيْمِنُ', latin: 'Al-Muhaimin', meaning: 'Yang Maha Pemelihara' }, { no: 8, arabic: 'الْعَزِيزُ', latin: 'Al-\'Aziz', meaning: 'Yang Maha Perkasa' }, { no: 9, arabic: 'الْجَبَّارُ', latin: 'Al-Jabbar', meaning: 'Yang Maha Kuasa' }, { no: 10, arabic: 'الْمُتَكَبِّرُ', latin: 'Al-Mutakabbir', meaning: 'Yang Maha Agung' }, { no: 11, arabic: 'الْخَالِقُ', latin: 'Al-Khaliq', meaning: 'Yang Maha Pencipta' }, { no: 12, arabic: 'الْبَارِئُ', latin: 'Al-Bari\'', meaning: 'Yang Maha Pembuat' }, { no: 13, arabic: 'الْمُصَوِّرُ', latin: 'Al-Musawwir', meaning: 'Yang Maha Pembentuk Rupa' }, { no: 14, arabic: 'الْغَفَّارُ', latin: 'Al-Ghaffar', meaning: 'Yang Maha Pengampun' }, { no: 15, arabic: 'الْقَهَّارُ', latin: 'Al-Qahhar', meaning: 'Yang Maha Menundukkan' }, { no: 16, arabic: 'الْوَهَّابُ', latin: 'Al-Wahhab', meaning: 'Yang Maha Pemberi' }, { no: 17, arabic: 'الرَّزَّاقُ', latin: 'Ar-Razzaq', meaning: 'Yang Maha Pemberi Rezeki' }, { no: 18, arabic: 'الْفَتَّاحُ', latin: 'Al-Fattah', meaning: 'Yang Maha Pembuka' }, { no: 19, arabic: 'الْعَلِيمُ', latin: 'Al-\'Alim', meaning: 'Yang Maha Mengetahui' }, { no: 20, arabic: 'الْقَابِضُ', latin: 'Al-Qabid', meaning: 'Yang Maha Menyempitkan' }, { no: 21, arabic: 'الْبَاسِطُ', latin: 'Al-Basit', meaning: 'Yang Maha Melapangkan' }, { no: 22, arabic: 'الْخَافِضُ', latin: 'Al-Khafid', meaning: 'Yang Maha Merendahkan' }, { no: 23, arabic: 'الرَّافِعُ', latin: 'Ar-Rafi\'', meaning: 'Yang Maha Meninggikan' }, { no: 24, arabic: 'الْمُعِزُّ', latin: 'Al-Mu\'izz', meaning: 'Yang Maha Memuliakan' }, { no: 25, arabic: 'الْمُذِلُّ', latin: 'Al-Mudzill', meaning: 'Yang Maha Menghinakan' }, { no: 26, arabic: 'السَّمِيعُ', latin: 'As-Sami\'', meaning: 'Yang Maha Mendengar' }, { no: 27, arabic: 'الْبَصِيرُ', latin: 'Al-Bashir', meaning: 'Yang Maha Melihat' }, { no: 28, arabic: 'الْحَكَمُ', latin: 'Al-Hakam', meaning: 'Yang Maha Menetapkan' }, { no: 29, arabic: 'الْعَدْلُ', latin: 'Al-\'Adl', meaning: 'Yang Maha Adil' }, { no: 30, arabic: 'اللَّطِيفُ', latin: 'Al-Latif', meaning: 'Yang Maha Lembut' }, { no: 50, arabic: 'الْحَيُّ', latin: 'Al-Hayy', meaning: 'Yang Maha Hidup' }, { no: 51, arabic: 'الْقَيُّومُ', latin: 'Al-Qayyum', meaning: 'Yang Maha Berdiri Sendiri' }, { no: 55, arabic: 'الْوَاجِدُ', latin: 'Al-Wajid', meaning: 'Yang Maha Penemu' }, { no: 60, arabic: 'الْبَاقِي', latin: 'Al-Baqi', meaning: 'Yang Maha Kekal' }, { no: 64, arabic: 'الْوَاحِدُ', latin: 'Al-Wahid', meaning: 'Yang Maha Esa' }, { no: 66, arabic: 'الْأَحَدُ', latin: 'Al-Ahad', meaning: 'Yang Maha Tunggal' }, { no: 67, arabic: 'الصَّمَدُ', latin: 'As-Samad', meaning: 'Yang Maha Dibutuhkan' }, { no: 81, arabic: 'الْبَرُّ', latin: 'Al-Barr', meaning: 'Yang Maha Penderma' }, { no: 82, arabic: 'التَّوَّابُ', latin: 'At-Tawwab', meaning: 'Yang Maha Penerima Tobat' }, { no: 85, arabic: 'الْحَكِيمُ', latin: 'Al-Hakim', meaning: 'Yang Maha Bijaksana' }, { no: 87, arabic: 'الْوَدُودُ', latin: 'Al-Wadud', meaning: 'Yang Maha Mengasihi' }, { no: 96, arabic: 'الصَّبُورُ', latin: 'As-Shabur', meaning: 'Yang Maha Sabar' }
+];
+
+const malaikatData = [
+  { no: 1, arabic: 'جِبْرِيلُ', latin: 'Jibril', icon: 'fa-feather-pointed', task: 'Menyampaikan wahyu Allah kepada para nabi dan rasul', desc: 'Malaikat Jibril adalah malaikat yang paling utama. Tugasnya menyampaikan wahyu Al-Quran kepada Nabi Muhammad SAW dan kitab-kitab sebelumnya kepada rasul-rasul terdahulu.' },
+  { no: 2, arabic: 'مِيكَائِيلُ', latin: 'Mikail', icon: 'fa-cloud-rain', task: 'Mengatur urusan rezeki, hujan, dan tumbuh-tumbuhan', desc: 'Malaikat Mikail bertugas mengatur segala urusan yang berkaitan dengan rezeki makhluk hidup, termasuk menurunkan hujan dan mengatur pertumbuhan tumbuhan.' },
+  { no: 3, arabic: 'إِسْرَافِيلُ', latin: 'Israfil', icon: 'fa-bullhorn', task: 'Meniup sangkakala pada hari kiamat', desc: 'Malaikat Israfil ditugaskan untuk meniup sangkakala (terompet) yang menandai datangnya hari kiamat. Ia siap meniup atas perintah Allah.' },
+  { no: 4, arabic: 'عِزْرَائِيلُ', latin: 'Izrail', icon: 'fa-skull', task: 'Mencabut nyawa makhluk hidup', desc: 'Malaikat Izrail (Malakul Maut) bertugas mencabut nyawa setiap makhluk hidup yang telah ajalnya tiba. Ia melakukan tugas ini dengan penuh keadilan.' },
+  { no: 5, arabic: 'مُنْكَرٌ', latin: 'Munkar', icon: 'fa-question', task: 'Menguji manusia di alam kubur', desc: 'Malaikat Munkar bersama Nakir bertugas menanyai mayat di alam kubur tentang Tuhan, agama, dan nabi mereka.' },
+  { no: 6, arabic: 'نَكِيرٌ', latin: 'Nakir', icon: 'fa-question', task: 'Menguji manusia di alam kubur bersama Munkar', desc: 'Malaikat Nakir bersama Munkar menanyai mayit di alam kubur. Mereka bertugas memberikan pertanyaan yang menentukan siksa atau nikmat kubur.' },
+  { no: 7, arabic: 'رِضْوَانُ', latin: 'Ridwan', icon: 'fa-key', task: 'Menjaga pintu surga', desc: 'Malaikat Ridwan bertugas menjaga pintu surga. Ia menyambut para orang beriman yang masuk surga dengan penuh keramahan.' },
+  { no: 8, arabic: 'مَالِكٌ', latin: 'Malik', icon: 'fa-fire', task: 'Menjaga pintu neraka', desc: 'Malaikat Malik bertugas menjaga pintu neraka. Ia adalah malaikat yang keras terhadap penghuni neraka sesuai perintah Allah.' },
+  { no: 9, arabic: 'رَقِيبٌ', latin: 'Raqib', icon: 'fa-pen', task: 'Mencatat amal baik manusia', desc: 'Malaikat Raqib bertugas mencatat seluruh amal kebaikan manusia. Ia selalu berada di sisi kanan setiap orang.' },
+  { no: 10, arabic: 'عَتِيدٌ', latin: 'Atid', icon: 'fa-pen', task: 'Mencatat amal buruk manusia', desc: 'Malaikat Atid bertugas mencatat seluruh amal keburukan manusia. Ia selalu berada di sisi kiri setiap orang.' }
+];
+
+const kitabData = [
+  { name: 'Taurat', arabic: 'التَّوْرَاةُ', nabi: 'Musa AS', color: '#6b8db5', icon: 'fa-scroll', desc: 'Kitab Taurat diturunkan kepada Nabi Musa AS. Taurat berisi syariat dan hukum-hukum untuk bani Israil. Kitab ini memuat sepuluh perintah Allah dan ajaran tauhid.', dalil: '"Sesungguhnya Kami telah menurunkan Taurat di dalamnya (ada) petunjuk dan cahaya." (QS. Al-Ma\'idah: 44)' },
+  { name: 'Zabur', arabic: 'الزَّبُورُ', nabi: 'Daud AS', color: '#d4af37', icon: 'fa-music', desc: 'Kitab Zabur diturunkan kepada Nabi Daud AS. Zabur berisi zikir, pujian, dan doa-doa kepada Allah. Nabi Daud terkenal dengan suaranya yang merdu dalam membaca Zabur.', dalil: '"Dan Kami berikan Zabur kepada Daud." (QS. An-Nisa: 163)' },
+  { name: 'Injil', arabic: 'الإِنْجِيلُ', nabi: 'Isa AS', color: '#3fb37f', icon: 'fa-dove', desc: 'Kitab Injil diturunkan kepada Nabi Isa AS. Injil berisi ajaran kasih sayang, perdamaian, dan penyempurnaan syariat Taurat. Kitab ini mengajarkan akhlak mulia dan cinta kasih.', dalil: '"Dan Kami iringi jejak mereka (nabi-nabi Bani Israil) dengan Isa putra Maryam, membenarkan kitab yang sebelumnya, yaitu Taurat." (QS. Al-Hadid: 27)' },
+  { name: 'Al-Quran', arabic: 'الْقُرْآنُ', nabi: 'Muhammad SAW', color: '#f4c842', icon: 'fa-book-open', desc: 'Kitab Al-Quran diturunkan kepada Nabi Muhammad SAW sebagai kitab suci terakhir dan penyempurna kitab-kitab sebelumnya. Al-Quran berisi 114 surah, 30 juz, dan menjadi pedoman hidup utama umat Islam hingga akhir zaman.', dalil: '"Bulan Ramadhan adalah (bulan) yang di dalamnya diturunkan Al-Quran, sebagai petunjuk bagi manusia." (QS. Al-Baqarah: 185)' }
+];
+
+const wudhuSteps = [
+  { id: 1, label: 'Niat', desc: 'Berniat di hati untuk berwudhu karena Allah', target: null },
+  { id: 2, label: 'Membasuh kedua tangan', desc: 'Mencuci kedua tangan sampai pergelangan 3x', target: ['tangan-kiri', 'tangan-kanan'] },
+  { id: 3, label: 'Berkumur-kumur', desc: 'Memasukkan air ke mulut lalu membuangnya 3x', target: ['mulut'] },
+  { id: 4, label: 'Membersihkan hidung', desc: 'Memasukkan air ke hidung lalu mengeluarkannya 3x', target: ['hidung'] },
+  { id: 5, label: 'Membasuh wajah', desc: 'Membasuh seluruh wajah dari dahi ke dagu 3x', target: ['muka'] },
+  { id: 6, label: 'Membasuh kedua lengan', desc: 'Membasuh tangan sampai siku 3x', target: ['lengan-kiri', 'lengan-kanan'] },
+  { id: 7, label: 'Mengusap kepala', desc: 'Mengusap sebagian kepala dengan tangan basah 3x', target: ['kepala'] },
+  { id: 8, label: 'Mengusap kedua telinga', desc: 'Mengusap kedua telinga luar dan dalam 3x', target: ['telinga'] },
+  { id: 9, label: 'Membasuh kedua kaki', desc: 'Membasuh kedua kaki sampai mata kaki 3x', target: ['kaki-kiri', 'kaki-kanan'] }
+];
+
+const surahData = {
+  alfatihah: { name: 'Al-Fatihah', arabicName: 'الفاتحة', meaning: 'Pembukaan', ayat: 7, surah: 'Makkiyah', desc: 'Surah Al-Fatihah adalah surah pembuka dalam Al-Quran, terdiri dari 7 ayat. Surah ini wajib dibaca dalam setiap rakaat sholat.', verses: [
+    { arabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', latin: 'Bismillaahirrahmaanirrahiim', translation: 'Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang' },
+    { arabic: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', latin: 'Alhamdu lillaahi rabbil \'aalamiin', translation: 'Segala puji bagi Allah, Tuhan seluruh alam' },
+    { arabic: 'الرَّحْمَٰنِ الرَّحِيمِ', latin: 'Arrahmaanirrahiim', translation: 'Yang Maha Pengasih lagi Maha Penyayang' },
+    { arabic: 'مَالِكِ يَوْمِ الدِّينِ', latin: 'Maaliki yaumiddiin', translation: 'Pemilik hari pembalasan' },
+    { arabic: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', latin: 'Iyyaaka na\'budu wa iyyaaka nasta\'iin', translation: 'Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan' },
+    { arabic: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', latin: 'Ihdinash-shiraathal-mustaqiim', translation: 'Tunjukilah kami jalan yang lurus' },
+    { arabic: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ', latin: 'Shiraathal-ladziina an\'amta \'alaihim ghairil-maghdhuubi \'alaihim waladh-dhaalliin', translation: '(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya, bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat' }
+  ] },
+  ikhlash: { name: 'Al-Ikhlas', arabicName: 'الإخلاص', meaning: 'Ikhlas / Memurnikan Keesaan', ayat: 4, surah: 'Makkiyah', desc: 'Surah Al-Ikhlas setara dengan sepertiga Al-Quran karena menjelaskan keesaan Allah dengan jelas dan tegas.', verses: [
+    { arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ', latin: 'Qul huwallaahu ahad', translation: 'Katakanlah (Muhammad), "Dialah Allah, Yang Maha Esa"' },
+    { arabic: 'اللَّهُ الصَّمَدُ', latin: 'Allaahush-shamad', translation: 'Allah tempat meminta segala sesuatu' },
+    { arabic: 'لَمْ يَلِدْ وَلَمْ يُولَدْ', latin: 'Lam yalid wa lam yuulad', translation: '(Allah) tidak beranak dan tidak pula diperanakkan' },
+    { arabic: 'وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ', latin: 'Wa lam yakul-lahu kufuwan ahad', translation: 'Dan tidak ada sesuatu yang setara dengan Dia' }
+  ] },
+  falaq: { name: 'Al-Falaq', arabicName: 'الفلق', meaning: 'Waktu Subuh', ayat: 5, surah: 'Madaniyah', desc: 'Surah Al-Falaq adalah surah perlindungan dari kejahatan makhluk, terutama kejahatan yang terjadi di waktu subuh.', verses: [
+    { arabic: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ', latin: 'Qul a\'uudzu birabbil-falaq', translation: 'Katakanlah, "Aku berlindung kepada Tuhan yang menguasai subuh (fajar)"' },
+    { arabic: 'مِن شَرِّ مَا خَلَقَ', latin: 'Min syarri maa khalaq', translation: 'dari kejahatan (makhluk yang) Dia ciptakan' },
+    { arabic: 'وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ', latin: 'Wa min syarri ghaasiqin idzaa waqab', translation: 'dan dari kejahatan malam apabila telah gelap gulita' },
+    { arabic: 'وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ', latin: 'Wa min syarrin-naffaatsaati fil-\'uqad', translation: 'dan dari kejahatan (perempuan-perempuan) penyihir yang meniup pada buhul-buhul (talinya)' },
+    { arabic: 'وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ', latin: 'Wa min syarri haasidin idzaa hasad', translation: 'dan dari kejahatan orang yang dengki apabila dia dengki' }
+  ] },
+  nas: { name: 'An-Nas', arabicName: 'الناس', meaning: 'Manusia', ayat: 6, surah: 'Madaniyah', desc: 'Surah An-Nas adalah surah perlindungan dari kejahatan bisikan setan yang bersarang di dalam dada manusia.', verses: [
+    { arabic: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ', latin: 'Qul a\'uudzu birabbin-naas', translation: 'Katakanlah, "Aku berlindung kepada Tuhan manusia"' },
+    { arabic: 'مَلِكِ النَّاسِ', latin: 'Malikin-naas', translation: 'Raja manusia' },
+    { arabic: 'إِلَٰهِ النَّاسِ', latin: 'Ilaahin-naas', translation: 'Sembahan manusia' },
+    { arabic: 'مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ', latin: 'Min syarril-waswaasil-khannaas', translation: 'dari kejahatan (bisikan) setan yang bersembunyi' },
+    { arabic: 'الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ', latin: 'Alladzii yuwaswisu fii shuduurin-naas', translation: 'yang membisikkan (kejahatan) ke dalam dada manusia' },
+    { arabic: 'مِنَ الْجِنَّةِ وَالنَّاسِ', latin: 'Minal-jinnati wan-naas', translation: 'dari (golongan) jin dan manusia' }
+  ] },
+  lahab: { name: 'Al-Lahab', arabicName: 'المسد', meaning: 'Api yang Bernyala', ayat: 5, surah: 'Makkiyah', desc: 'Surah Al-Lahab (Al-Masad) menceritakan nasib buruk Abu Lahab dan istrinya yang menentang dakwah Nabi Muhammad SAW.', verses: [
+    { arabic: 'تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ', latin: 'Tabbat yadaa abii lahabin wa tabb', translation: 'Binasalah kedua tangan Abu Lahab dan benar-benar binasa dia' },
+    { arabic: 'مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ', latin: 'Maa aghnaa \'anhu maaluhu wa maa kasab', translation: 'Tidaklah bermanfaat baginya hartanya dan apa yang dia usahakan' },
+    { arabic: 'سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ', latin: 'Sayashlaa naaran dzaata lahab', translation: 'Kelak dia akan masuk ke dalam api (neraka) yang bergejolak' },
+    { arabic: 'وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ', latin: 'Wamra\'atuhu hammaalatal-hathab', translation: 'Dan (begitu pula) istrinya, pembawa kayu bakar (penyebar fitnah)' },
+    { arabic: 'فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ', latin: 'Fii jiidihaa hablun min masad', translation: 'Di lehernya ada tali dari sabut yang dipintal' }
+  ] },
+  kafirun: { name: 'Al-Kafirun', arabicName: 'الكافرون', meaning: 'Orang-orang Kafir', ayat: 6, surah: 'Makkiyah', desc: 'Surah Al-Kafirun menyatakan sikap tegas umat Islam dalam menyembah Allah dan tidak akan menyekutukan-Nya.', verses: [
+    { arabic: 'قُلْ يَا أَيُّهَا الْكَافِرُونَ', latin: 'Qul yaa ayyuhaal-kaafiruun', translation: 'Katakanlah (Muhammad), "Wahai orang-orang kafir!"' },
+    { arabic: 'لَا أَعْبُدُ مَا تَعْبُدُونَ', latin: 'Laa a\'budu maa ta\'buduun', translation: '"Aku tidak menyembah apa yang kamu sembah"' },
+    { arabic: 'وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ', latin: 'Wa laa antum \'aabiduuna maa a\'bud', translation: '"dan kamu bukan penyembah apa yang aku sembah"' },
+    { arabic: 'وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ', latin: 'Wa laa ana \'abidun maa \'abadtum', translation: '"dan aku tidak pernah menjadi penyembah apa yang kamu sembah"' },
+    { arabic: 'وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ', latin: 'Wa laa antum \'aabiduuna maa a\'bud', translation: '"dan kamu tidak pernah menjadi penyembah apa yang aku sembah"' },
+    { arabic: 'لَكُمْ دِينُكُمْ وَلِيَ دِينِ', latin: 'Lakum diinukum wa liya diin', translation: '"Untukmu agamamu, dan untukku agamaku."' }
+  ] }
+};
+
+const quizQuestions = [
+  { q: 'Berapa jumlah Rukun Iman?', options: ['5 rukun', '6 rukun', '7 rukun', '4 rukun'], correct: 1, explanation: 'Rukun Iman berjumlah 6, yaitu: iman kepada Allah, malaikat, kitab-kitab, rasul, hari akhir, dan qada-qadar.' },
+  { q: 'Siapakah malaikat yang bertugas menyampaikan wahyu?', options: ['Mikail', 'Israfil', 'Jibril', 'Izrail'], correct: 2, explanation: 'Malaikat Jibril bertugas menyampaikan wahyu Allah kepada para nabi dan rasul, termasuk Al-Quran kepada Nabi Muhammad SAW.' },
+  { q: 'Kitab Al-Quran diturunkan kepada nabi siapa?', options: ['Nabi Musa AS', 'Nabi Isa AS', 'Nabi Daud AS', 'Nabi Muhammad SAW'], correct: 3, explanation: 'Al-Quran diturunkan kepada Nabi Muhammad SAW melalui malaikat Jibril secara bertahap selama 22 tahun 2 bulan 22 hari.' },
+  { q: 'Apa arti dari Asmaul Husna "Ar-Rahman"?', options: ['Yang Maha Pengasih', 'Yang Maha Perkasa', 'Yang Maha Mengetahui', 'Yang Maha Pencipta'], correct: 0, explanation: 'Ar-Rahman artinya Yang Maha Pengasih. Allah memberikan kasih sayang-Nya kepada semua makhluk di dunia tanpa terkecuali.' },
+  { q: 'Berapa jumlah malaikat yang wajib diketahui?', options: ['5 malaikat', '10 malaikat', '15 malaikat', '20 malaikat'], correct: 1, explanation: 'Ada 10 malaikat yang wajib diketahui: Jibril, Mikail, Israfil, Izrail, Munkar, Nakir, Ridwan, Malik, Raqib, dan Atid.' },
+  { q: 'Siapakah malaikat yang bertugas mencabut nyawa?', options: ['Mikail', 'Israfil', 'Izrail', 'Jibril'], correct: 2, explanation: 'Malaikat Izrail (Malakul Maut) bertugas mencabut nyawa setiap makhluk hidup yang telah ajalnya tiba.' },
+  { q: 'Apa urutan wudhu yang benar setelah niat?', options: ['Membasuh muka → tangan → berkumur → hidung', 'Berkumur → hidung → muka → tangan', 'Tangan → berkumur → hidung → muka', 'Hidung → muka → tangan → berkumur'], correct: 2, explanation: 'Urutan wudhu setelah niat: membasuh kedua tangan, berkumur, membersihkan hidung, lalu membasuh wajah, dan seterusnya.' },
+  { q: 'Surah apa yang setara dengan sepertiga Al-Quran?', options: ['Al-Fatihah', 'Al-Ikhlas', 'Al-Falaq', 'An-Nas'], correct: 1, explanation: 'Surah Al-Ikhlas setara dengan sepertiga Al-Quran karena menjelaskan keesaan Allah dengan jelas dan tegas.' },
+  { q: 'Kitab Zabur diturunkan kepada nabi siapa?', options: ['Nabi Musa AS', 'Nabi Isa AS', 'Nabi Daud AS', 'Nabi Ibrahim AS'], correct: 2, explanation: 'Kitab Zabur diturunkan kepada Nabi Daud AS. Zabur berisi zikir, pujian, dan doa-doa kepada Allah.' },
+  { q: 'Siapakah malaikat penjaga pintu surga?', options: ['Malik', 'Ridwan', 'Munkar', 'Nakir'], correct: 1, explanation: 'Malaikat Ridwan bertugas menjaga pintu surga, sementara Malaikat Malik menjaga pintu neraka.' }
+];
+
+// ============== STATE ==============
+let wudhuCurrentStep = 0;
+let wudhuCompleted = new Set();
+let quizState = { current: 0, score: 0, answers: [], started: false };
+let currentSurah = 'alfatihah';
+let labInitialized = false;
+
+function initLab() {
+  if (labInitialized) return;
+  labInitialized = true;
+  renderIman(); renderAsma(); renderMalaikat(); renderKitab();
+  renderWudhuSteps(); renderSurah(currentSurah);
+  setupNav(); setupReveal(); setupWudhu(); setupSurahTabs(); setupQuiz(); setupQuizNav();
+  createParticles();
+}
+
+function setupNav() {
+  document.querySelectorAll('.nav-link').forEach(link => { link.addEventListener('click', () => scrollToSection(link.dataset.target)); });
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY + 100;
+    sections.forEach(sec => {
+      const top = sec.offsetTop; const bottom = top + sec.offsetHeight;
+      if (scrollY >= top && scrollY < bottom) {
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[data-target="${sec.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  });
+}
+function scrollToSection(id) { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.offsetTop - 70, behavior: 'smooth' }); }
+
+function setupReveal() {
+  const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+function createParticles() {
+  const container = document.getElementById('particles-container');
+  if (!container) return;
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div'); p.className = 'float-particle';
+    const size = Math.random() * 3 + 1;
+    p.style.width = size + 'px'; p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%'; p.style.top = '100%';
+    p.style.animationDuration = (Math.random() * 8 + 8) + 's'; p.style.animationDelay = Math.random() * 8 + 's';
+    container.appendChild(p);
+  }
+}
+
+function renderIman() {
+  const grid = document.getElementById('iman-grid');
+  grid.innerHTML = imanData.map((r, i) => `<div class="pillar-card" data-idx="${i}" onclick="selectIman(${i})"><div class="pillar-num">0${r.no}</div><div class="text-yellow-500/70 text-[10px] uppercase tracking-widest mt-2">Rukun ke-${r.no}</div><div class="font-display text-lg mt-2 font-medium leading-tight">${r.name}</div><i class="fas ${r.icon} text-2xl mt-3 text-yellow-600/70"></i></div>`).join('');
+}
+function selectIman(idx) {
+  document.querySelectorAll('.pillar-card').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.pillar-card[data-idx="${idx}"]`).classList.add('active');
+  const r = imanData[idx]; const detail = document.getElementById('iman-detail');
+  detail.innerHTML = `<div class="grid md:grid-cols-3 gap-6 md:gap-8"><div class="md:col-span-1 text-center"><div class="text-6xl font-display font-light" style="color: rgba(212,175,55,0.3)">0${r.no}</div><div class="arabic-display my-4" style="font-size: 2rem">${r.arabic}</div><div class="inline-flex items-center gap-2 px-4 py-2 rounded-full" style="background: rgba(212,175,55,0.1); border: 1px solid var(--border)"><i class="fas ${r.icon} text-yellow-500"></i><span class="font-display text-xl">${r.name}</span></div></div><div class="md:col-span-2"><div class="mb-4"><div class="text-xs uppercase tracking-widest text-yellow-600/70 mb-2">Penjelasan</div><p class="leading-relaxed text-sm md:text-base">${r.detail}</p></div><div class="p-4 rounded-xl" style="background: rgba(212,175,55,0.05); border-left: 3px solid var(--gold)"><div class="text-xs uppercase tracking-widest text-yellow-600/70 mb-2">Dalil</div><p class="text-sm leading-relaxed italic" style="color: var(--cream-dim)">${r.dalil}</p></div></div></div>`;
+  detail.classList.add('fade-in');
+}
+
+function renderAsma() {
+  const grid = document.getElementById('asma-grid');
+  grid.innerHTML = asmaulHusna.map(a => `<div class="asma-card" onclick="showAsmaDetail(${a.no})"><div class="text-[10px] tracking-widest uppercase text-yellow-600/70 mb-2">No. ${a.no}</div><div class="font-arabic text-2xl mb-3" style="color: var(--gold-bright)" dir="rtl">${a.arabic}</div><div class="font-display text-lg font-medium gold-text">${a.latin}</div><div class="text-xs mt-1 leading-relaxed" style="color: var(--cream-dim)">${a.meaning}</div></div>`).join('');
+  const search = document.getElementById('asma-search');
+  search.addEventListener('input', e => {
+    const q = e.target.value.toLowerCase().trim(); let visibleCount = 0;
+    grid.querySelectorAll('.asma-card').forEach((card, i) => {
+      const a = asmaulHusna[i]; const match = a.latin.toLowerCase().includes(q) || a.meaning.toLowerCase().includes(q) || a.arabic.includes(q);
+      card.style.display = match ? '' : 'none'; if (match) visibleCount++;
+    });
+    document.getElementById('asma-empty').classList.toggle('hidden', visibleCount > 0);
+  });
+}
+function showAsmaDetail(no) {
+  const a = asmaulHusna.find(x => x.no === no); if (!a) return;
+  document.getElementById('modal-body').innerHTML = `<div class="text-center py-4"><div class="text-xs uppercase tracking-widest text-yellow-600/70 mb-4">Asmaul Husna • No. ${a.no}</div><div class="font-arabic text-5xl mb-6" style="color: var(--gold-bright)" dir="rtl">${a.arabic}</div><div class="font-display text-3xl gold-text mb-3">${a.latin}</div><div class="inline-block px-5 py-2 rounded-full" style="background: rgba(212,175,55,0.1); border: 1px solid var(--border)"><span class="text-sm">${a.meaning}</span></div></div><div class="mt-6 p-5 rounded-xl text-center" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border)"><p class="text-sm leading-relaxed" style="color: var(--cream-dim)"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i>Mengenal dan menghayati nama-nama Allah akan menumbuhkan keimanan, ketakwaan, dan kecintaan kepada-Nya dalam hati seorang muslim.</p></div>`;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal() { document.getElementById('modal').classList.remove('show'); }
+document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+
+function renderMalaikat() {
+  const grid = document.getElementById('malaikat-grid');
+  grid.innerHTML = malaikatData.map((m, i) => `<div class="angel-card" onclick="showMalaikatDetail(${i})"><div class="text-xs text-yellow-600/70 mb-2">Malaikat ke-${m.no}</div><div class="font-arabic text-2xl mb-2" style="color: var(--gold-bright)" dir="rtl">${m.arabic}</div><div class="font-display text-xl gold-text mb-3">${m.latin}</div><div class="text-xs leading-relaxed" style="color: var(--cream-dim)">${m.task}</div><i class="fas ${m.icon} text-xl mt-3 text-yellow-600/70"></i></div>`).join('');
+}
+function showMalaikatDetail(idx) {
+  const m = malaikatData[idx];
+  document.getElementById('modal-body').innerHTML = `<div class="text-center py-4"><div class="text-xs uppercase tracking-widest text-yellow-600/70 mb-4">Malaikat ke-${m.no}</div><div class="font-arabic text-5xl mb-4" style="color: var(--gold-bright)" dir="rtl">${m.arabic}</div><div class="font-display text-3xl gold-text mb-4">${m.latin}</div><div class="inline-flex items-center gap-2 px-5 py-2 rounded-full mb-6" style="background: rgba(212,175,55,0.1); border: 1px solid var(--border)"><i class="fas ${m.icon} text-yellow-500"></i><span class="text-sm">Tugas Utama</span></div><p class="text-base leading-relaxed mb-6">${m.task}</p></div><div class="p-5 rounded-xl" style="background: rgba(20,52,43,0.4); border: 1px solid var(--border)"><div class="text-xs uppercase tracking-widest text-yellow-600/70 mb-2">Penjelasan</div><p class="text-sm leading-relaxed" style="color: var(--cream-dim)">${m.desc}</p></div>`;
+  document.getElementById('modal').classList.add('show');
+}
+
+function renderKitab() {
+  const grid = document.getElementById('kitab-grid');
+  grid.innerHTML = kitabData.map((k, i) => `<div class="book-card" onclick="showKitabDetail(${i})"><div class="flex items-center justify-between mb-4"><div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: ${k.color}20; border: 1px solid ${k.color}50"><i class="fas ${k.icon} text-xl" style="color: ${k.color}"></i></div></div><div class="font-arabic text-3xl mb-2" style="color: var(--gold-bright)" dir="rtl">${k.arabic}</div><div class="font-display text-2xl gold-text font-medium">${k.name}</div><div class="text-sm mt-1 mb-3" style="color: var(--cream-dim)">Diturunkan kepada ${k.nabi}</div><p class="text-xs leading-relaxed" style="color: var(--cream-dim)">${k.desc.substring(0, 100)}...</p><div class="mt-4 text-xs text-yellow-600/80 flex items-center gap-2"><span>Pelajari lebih lanjut</span><i class="fas fa-arrow-right"></i></div></div>`).join('');
+}
+function showKitabDetail(idx) {
+  const k = kitabData[idx];
+  document.getElementById('modal-body').innerHTML = `<div class="text-center py-4"><div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background: ${k.color}20; border: 1px solid ${k.color}50"><i class="fas ${k.icon} text-3xl" style="color: ${k.color}"></i></div><div class="font-arabic text-4xl mb-3" style="color: var(--gold-bright)" dir="rtl">${k.arabic}</div><div class="font-display text-3xl gold-text mb-2">${k.name}</div><div class="text-sm" style="color: var(--cream-dim)">Diturunkan kepada Nabi ${k.nabi}</div></div><div class="mt-6 space-y-4"><div><div class="text-xs uppercase tracking-widest text-yellow-600/70 mb-2">Penjelasan</div><p class="text-sm leading-relaxed">${k.desc}</p></div><div class="p-4 rounded-xl" style="background: rgba(212,175,55,0.05); border-left: 3px solid ${k.color}"><div class="text-xs uppercase tracking-widest text-yellow-600/70 mb-2">Dalil</div><p class="text-sm leading-relaxed italic" style="color: var(--cream-dim)">${k.dalil}</p></div></div>`;
+  document.getElementById('modal').classList.add('show');
+}
+
+function renderWudhuSteps() {
+  const container = document.getElementById('wudhu-steps');
+  container.innerHTML = wudhuSteps.map(s => `<div class="step-item" data-step="${s.id}"><div class="step-num">${s.id}</div><div class="flex-1"><div class="font-semibold text-sm">${s.label}</div><div class="text-xs mt-0.5" style="color: var(--cream-dim)">${s.desc}</div></div></div>`).join('');
+}
+function setupWudhu() {
+  document.querySelectorAll('.body-part').forEach(part => { part.addEventListener('click', () => handleBodyClick(part)); });
+  document.getElementById('resetWudhu').addEventListener('click', resetWudhu);
+  updateWudhuUI();
+}
+function handleBodyClick(part) {
+  const step = parseInt(part.dataset.step); const expectedStep = wudhuCurrentStep + 1;
+  if (wudhuCompleted.has(step)) { showToast('Langkah ini sudah dilakukan', 'fa-info-circle', 'info'); return; }
+  if (step === expectedStep) {
+    document.querySelectorAll(`.body-part[data-step="${step}"]`).forEach(p => p.classList.add('washed'));
+    wudhuCompleted.add(step); wudhuCurrentStep = step;
+    showToast(`Benar! ${wudhuSteps[step - 1].label}`, 'fa-check-circle', 'success');
+    updateWudhuUI();
+    if (wudhuCompleted.size === wudhuSteps.length) { setTimeout(() => showToast('Selamat! Wudhu Anda sah dan sempurna.', 'fa-star', 'success'), 500); }
+  } else {
+    part.classList.add('wrong-flash'); setTimeout(() => part.classList.remove('wrong-flash'), 500);
+    showToast(`Belum tepat. Lakukan langkah ke-${expectedStep} terlebih dahulu`, 'fa-exclamation-triangle', 'error');
+  }
+}
+function updateWudhuUI() {
+  document.getElementById('wudhu-progress').textContent = `${wudhuCompleted.size} / ${wudhuSteps.length}`;
+  const status = document.getElementById('wudhu-status');
+  if (wudhuCompleted.size === 0) { status.textContent = 'Belum dimulai'; status.style.color = 'var(--cream-dim)'; }
+  else if (wudhuCompleted.size === wudhuSteps.length) { status.innerHTML = '<i class="fas fa-check-circle"></i> Selesai'; status.style.color = 'var(--emerald-bright)'; }
+  else { status.textContent = `Langkah selanjutnya: ${wudhuSteps[wudhuCurrentStep]?.label || 'Selesai'}`; status.style.color = 'var(--gold-bright)'; }
+  document.querySelectorAll('.step-item').forEach(item => {
+    const step = parseInt(item.dataset.step);
+    item.classList.remove('current', 'done');
+    if (wudhuCompleted.has(step)) item.classList.add('done');
+    else if (step === wudhuCurrentStep + 1) item.classList.add('current');
+  });
+}
+function resetWudhu() {
+  wudhuCurrentStep = 0; wudhuCompleted.clear();
+  document.querySelectorAll('.body-part').forEach(p => p.classList.remove('washed', 'wrong-flash'));
+  updateWudhuUI(); showToast('Wudhu direset. Silakan mulai lagi', 'fa-redo', 'info');
+}
+
+function setupSurahTabs() {
+  document.querySelectorAll('.surah-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.surah-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active'); currentSurah = tab.dataset.surah; renderSurah(currentSurah);
+    });
+  });
+}
+function renderSurah(key) {
+  const s = surahData[key]; const content = document.getElementById('surah-content');
+  content.innerHTML = `<div class="grid md:grid-cols-3 gap-6 mb-8 pb-8 border-b" style="border-color: var(--border)"><div class="text-center md:text-left"><div class="text-xs uppercase tracking-widest text-yellow-600/70 mb-2">Surah</div><div class="font-arabic text-4xl mb-1" style="color: var(--gold-bright)" dir="rtl">${s.arabicName}</div><div class="font-display text-2xl gold-text">${s.name}</div><div class="text-xs mt-1" style="color: var(--cream-dim)">${s.meaning}</div></div><div class="text-center"><div class="text-xs uppercase tracking-widest text-yellow-600/70 mb-2">Jumlah Ayat</div><div class="font-display text-4xl gold-text font-medium">${s.ayat}</div></div><div class="text-center md:text-right"><div class="text-xs uppercase tracking-widest text-yellow-600/70 mb-2">Golongan</div><div class="inline-block px-4 py-2 rounded-full" style="background: rgba(212,175,55,0.1); border: 1px solid var(--border)"><span class="font-display text-lg">${s.surah}</span></div></div></div><div class="mb-6 p-4 rounded-xl" style="background: rgba(212,175,55,0.05); border-left: 3px solid var(--gold)"><div class="text-xs uppercase tracking-widest text-yellow-600/70 mb-2">Tentang Surah</div><p class="text-sm leading-relaxed" style="color: var(--cream-dim)">${s.desc}</p></div><div class="space-y-3">${s.verses.map((v, i) => `<div class="surah-verse fade-in" style="animation-delay: ${i * 0.05}s"><div class="flex items-start gap-4"><div class="verse-number">${i + 1}</div><div class="flex-1"><p class="font-arabic text-2xl md:text-3xl text-right mb-3" style="color: var(--gold-bright); line-height: 2" dir="rtl">${v.arabic}</p><p class="text-sm italic mb-1" style="color: var(--cream)">${v.latin}</p><p class="text-sm" style="color: var(--cream-dim)">${v.translation}</p></div></div></div>`).join('')}</div>`;
+}
+
+function setupQuiz() { document.getElementById('q-total').textContent = quizQuestions.length; }
+function setupQuizNav() {
+  document.getElementById('q-prev').addEventListener('click', () => { if (quizState.current > 0) { quizState.current--; renderQuestion(); } });
+  document.getElementById('q-next').addEventListener('click', () => {
+    if (quizState.answers[quizState.current] === undefined) return;
+    if (quizState.current < quizQuestions.length - 1) { quizState.current++; renderQuestion(); }
+    else { showQuizResult(); }
+  });
+}
+function startQuiz() {
+  quizState = { current: 0, score: 0, answers: [], started: true };
+  document.getElementById('quiz-start').classList.add('hidden');
+  document.getElementById('quiz-result').classList.add('hidden');
+  document.getElementById('quiz-question').classList.remove('hidden');
+  renderQuestion();
+}
+function renderQuestion() {
+  const q = quizQuestions[quizState.current];
+  document.getElementById('q-current').textContent = quizState.current + 1;
+  document.getElementById('q-score').textContent = quizState.score;
+  document.getElementById('q-progress').style.width = ((quizState.current + 1) / quizQuestions.length * 100) + '%';
+  document.getElementById('q-text').textContent = q.q;
+  const optionsEl = document.getElementById('q-options');
+  optionsEl.innerHTML = q.options.map((opt, i) => `<div class="quiz-option" onclick="selectAnswer(${i})" data-idx="${i}"><div class="option-letter">${String.fromCharCode(65 + i)}</div><span>${opt}</span></div>`).join('');
+  if (quizState.answers[quizState.current] !== undefined) { showAnswerFeedback(quizState.answers[quizState.current], q.correct); }
+  const prevBtn = document.getElementById('q-prev'); const nextBtn = document.getElementById('q-next');
+  if (quizState.current === 0) { prevBtn.classList.add('opacity-50', 'cursor-not-allowed'); prevBtn.disabled = true; }
+  else { prevBtn.classList.remove('opacity-50', 'cursor-not-allowed'); prevBtn.disabled = false; }
+  if (quizState.answers[quizState.current] === undefined) { nextBtn.classList.add('opacity-50', 'cursor-not-allowed'); nextBtn.disabled = true; }
+  else { nextBtn.classList.remove('opacity-50', 'cursor-not-allowed'); nextBtn.disabled = false; }
+  nextBtn.querySelector('span').textContent = quizState.current === quizQuestions.length - 1 ? 'Lihat Hasil' : 'Selanjutnya';
+}
+function selectAnswer(idx) {
+  if (quizState.answers[quizState.current] !== undefined) return;
+  const q = quizQuestions[quizState.current];
+  quizState.answers[quizState.current] = idx;
+  if (idx === q.correct) quizState.score++;
+  document.getElementById('q-score').textContent = quizState.score;
+  showAnswerFeedback(idx, q.correct);
+  const nextBtn = document.getElementById('q-next');
+  nextBtn.classList.remove('opacity-50', 'cursor-not-allowed'); nextBtn.disabled = false;
+}
+function showAnswerFeedback(selected, correct) {
+  const q = quizQuestions[quizState.current];
+  document.querySelectorAll('.quiz-option').forEach(opt => {
+    const i = parseInt(opt.dataset.idx); opt.classList.add('disabled');
+    if (i === correct) opt.classList.add('correct');
+    if (i === selected && selected !== correct) opt.classList.add('wrong');
+  });
+  const feedback = document.getElementById('q-feedback'); const isCorrect = selected === correct;
+  feedback.className = 'mt-6 p-4 rounded-xl fade-in';
+  feedback.style.background = isCorrect ? 'rgba(63, 179, 127, 0.1)' : 'rgba(220, 50, 50, 0.1)';
+  feedback.style.border = `1px solid ${isCorrect ? 'var(--emerald-bright)' : 'var(--danger)'}`;
+  feedback.innerHTML = `<div class="flex items-start gap-3"><i class="fas ${isCorrect ? 'fa-check-circle' : 'fa-info-circle'} text-xl mt-0.5" style="color: ${isCorrect ? 'var(--emerald-bright)' : 'var(--danger)'}"></i><div><div class="font-semibold mb-1" style="color: ${isCorrect ? 'var(--emerald-bright)' : '#ff6b6b'}">${isCorrect ? 'Jawaban Benar!' : 'Belum Tepat'}</div><p class="text-sm leading-relaxed" style="color: var(--cream-dim)">${q.explanation}</p></div></div>`;
+  feedback.classList.remove('hidden');
+}
+function showQuizResult() {
+  document.getElementById('quiz-question').classList.add('hidden');
+  document.getElementById('quiz-result').classList.remove('hidden');
+  const correct = quizState.score; const wrong = quizQuestions.length - correct;
+  const percentage = Math.round(correct / quizQuestions.length * 100);
+  document.getElementById('result-score').textContent = percentage;
+  document.getElementById('result-correct').textContent = correct;
+  document.getElementById('result-wrong').textContent = wrong;
+  const msg = document.getElementById('result-message');
+  const border = document.getElementById('result-border'); const border2 = document.getElementById('result-border-2');
+  const trophy = document.getElementById('result-trophy');
+  if (percentage >= 80) {
+    msg.innerHTML = '<span class="gold-text">MasyaAllah, luar biasa!</span><br><span class="text-sm" style="color: var(--cream-dim)">Pemahaman Anda sangat baik. Teruslah belajar!</span>';
+    border.style.borderColor = 'var(--emerald-bright)'; border2.style.borderColor = 'rgba(63,179,127,0.4)';
+    trophy.className = 'fas fa-trophy text-4xl'; trophy.style.color = 'var(--gold-bright)';
+  } else if (percentage >= 60) {
+    msg.innerHTML = '<span style="color: var(--gold-bright)">Tabarakallah, bagus!</span><br><span class="text-sm" style="color: var(--cream-dim)">Pemahaman Anda cukup baik. Sedikit lagi untuk sempurna!</span>';
+    border.style.borderColor = 'var(--gold)'; border2.style.borderColor = 'rgba(212,175,55,0.4)';
+    trophy.className = 'fas fa-medal text-4xl'; trophy.style.color = 'var(--gold)';
+  } else {
+    msg.innerHTML = '<span style="color: #ff8c42">Tetap semangat!</span><br><span class="text-sm" style="color: var(--cream-dim)">Pelajari kembali materinya dan coba lagi. Belajar adalah proses!</span>';
+    border.style.borderColor = '#ff8c42'; border2.style.borderColor = 'rgba(255,140,66,0.4)';
+    trophy.className = 'fas fa-book-open text-4xl'; trophy.style.color = '#ff8c42';
+  }
+}
+function restartQuiz() {
+  document.getElementById('quiz-result').classList.add('hidden');
+  document.getElementById('quiz-start').classList.remove('hidden');
+  quizState = { current: 0, score: 0, answers: [], started: false };
+}
+
+function showToast(message, icon = 'fa-check-circle', type = 'success') {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-icon').className = 'fas ' + icon;
+  document.getElementById('toast-message').textContent = message;
+  toast.className = 'toast ' + type; toast.classList.add('show');
+  clearTimeout(window.toastTimeout);
+  window.toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
